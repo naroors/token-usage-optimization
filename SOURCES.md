@@ -8,9 +8,16 @@ Checked 2026-12-20. Figures come from the linked authors and were not reproduced
 | Keeping the prompt cache matters | Without caching a coding benchmark cost about 3x ([Anthropic](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence)) |
 | Context files can cost more than they help | Over 20% higher cost with no clear success gain ([arXiv 2602.11988](https://arxiv.org/abs/2602.11988)); other studies found benefits, so it is not settled |
 | Trimming old context often is not always cheaper | With cheap cache reads, continuous masking raised cost on the models tested ([arXiv 2611.22238](https://arxiv.org/abs/2611.22238)) |
+| Code graphs save tokens but can lose quality | 10x fewer tokens, 83% against 92% answer quality, 31 repos ([arXiv 2603.27277](https://arxiv.org/abs/2603.27277), abstract) |
+| Graph tool vendor figures | 62% fewer tokens, 44% cheaper, one question on each of seven repos ([CodeGraph](https://github.com/colbymchenry/codegraph), its own benchmark) |
+| Fewer tokens is not always lower cost | 38.4% less tool output, 6.8% higher bill ([arXiv 2607.12161](https://arxiv.org/abs/2607.12161), abstract) |
 | "Be concise" saves little by itself in coding work | One project reports about 4-12% output savings from a terse instruction file ([claude-token-efficient](https://github.com/drona23/claude-token-efficient), read from a search summary) |
 
 Be doubtful of "98% fewer tokens" claims that have no benchmark you can run.
+
+## Prompt writing
+
+- ASD-STE100 Simplified Technical English: https://www.asd-ste100.org (the sentence limits here come from third-party summaries). Its token or accuracy effect on AI prompts was not measured.
 
 ## Vendor docs
 

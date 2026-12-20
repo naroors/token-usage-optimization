@@ -28,4 +28,5 @@ All need Python 3.8 or newer, and none use the network.
 |---|---|---|
 | [tree.py](tree.py) | Lists every folder map in one line each; `--check` finds long maps and dead links | No |
 | [scaffold.py](scaffold.py) | Creates missing folder maps | Only with `--write` |
+| [graph.py](graph.py) | Finds who defines, calls and imports what in Python code | No |
 | [claude_usage.py](claude_usage.py) | Totals local Claude Code token usage | No |

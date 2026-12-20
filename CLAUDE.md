@@ -18,7 +18,9 @@ Open only what the task needs.
 |---|---|
 | [tools](tools/CLAUDE.md) | Always first: setup advice for the app you run in |
 | [habits](habits/CLAUDE.md) | Always: how to behave from now on |
+| [prompts](prompts/CLAUDE.md) | A new task, a vague request or a creative choice |
 | [scripts](scripts/CLAUDE.md) | You are about to do something repetitive or read a lot of data |
+| [graphs](graphs/CLAUDE.md) | A large codebase with many "where is this used" questions |
 | [structure](structure/CLAUDE.md) | The user has a project that AI keeps re-exploring |
 
 ## Then

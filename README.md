@@ -21,8 +21,10 @@ The repo is a tree of folders, each with a short `CLAUDE.md` map. The AI reads t
 ```
 CLAUDE.md          start here
 habits/            how the AI should behave
+prompts/           research then ask, simpler English, room for your ideas
 tools/             one folder per app: Claude Code, Codex, Cursor, Gemini CLI, chat
 scripts/           when to automate, plus ready-made Python scripts
+graphs/            when a code knowledge graph is worth it
 structure/         folder maps instead of agents, with a nested example
 ```
 
