@@ -20,7 +20,7 @@ The repo is a tree of folders, each with a short `CLAUDE.md` map. The AI reads t
 
 ```
 CLAUDE.md          start here
-workflows/         custom agents, several agents, unattended runs
+workflows/         agents, tool design, and Claude, OpenAI and Gemini API settings
 habits/            how the AI should behave
 prompts/           research then ask, simpler English, room for your ideas
 tools/             one folder per app, plus a fallback for any other

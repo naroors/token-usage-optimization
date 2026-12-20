@@ -28,6 +28,19 @@ Be doubtful of "98% fewer tokens" claims that have no benchmark you can run.
 
 None of these was measured here for token savings.
 
+## Vendor engineering
+
+- https://www.anthropic.com/engineering/code-execution-with-mcp
+- https://www.anthropic.com/engineering/writing-tools-for-agents
+- https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+- https://platform.claude.com/docs/en/build-with-claude/context-editing
+- https://developers.openai.com/api/docs/guides/prompt-caching
+- https://openai.com/index/unrolling-the-codex-agent-loop/
+- https://ai.google.dev/gemini-api/docs/caching
+- https://arxiv.org/abs/2511.17006
+
+The example figures illustrate one case each and are not benchmarks.
+
 ## Vendor docs
 
 - https://platform.claude.com/docs/en/about-claude/pricing
