@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Agentowe przepływy pracy 101</title>
+<style>
+@page { size: A4; margin: 20mm 20mm 20mm 20mm;
+  @bottom-right { content: counter(page); font: 8.5pt "Segoe UI", sans-serif; color: #8c8c88; } }
+@page :first { margin: 0; @bottom-right { content: none; } }
+:root { --ink:#1d1d1b; --mut:#66655f; --line:#dedcd6; --soft:#f5f4f0; --accent:#1f4e79; }
+* { box-sizing: border-box; }
+body { font: 10pt/1.5 "Segoe UI", Calibri, Arial, sans-serif; color: var(--ink); margin: 0; }
+h1,h2,h3 { margin: 0; font-weight: 600; }
+h2 { font: 600 21pt/1.15 Georgia, serif; margin: 0 0 6mm; }
+h2 .n { font: 400 10pt "Segoe UI", sans-serif; color: var(--accent); display:block; margin-bottom: 2mm; letter-spacing: .02em; }
+h3 { font-size: 10.5pt; margin: 5.5mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.6mm; }
+ul,ol { margin: 0 0 3mm; padding-left: 5.5mm; } li { margin-bottom: 1mm; }
+section.chapter { page-break-before: always; }
+code { font: 9pt Consolas, monospace; background: var(--soft); padding: 0 1mm; border-radius: 2px; }
+pre { font: 8.8pt/1.45 Consolas, monospace; background: var(--soft); border: 1px solid var(--line); padding: 3mm 4mm; border-radius: 4px; white-space: pre-wrap; margin: 2mm 0 4mm; break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 2mm 0 4mm; font-size: 9.4pt; }
+th { text-align: left; font-weight: 600; color: var(--mut); border-bottom: 1px solid var(--ink); padding: 1.5mm 3mm 1.5mm 0; }
+td { border-bottom: 1px solid var(--line); padding: 1.6mm 3mm 1.6mm 0; vertical-align: top; }
+tr { break-inside: avoid; }
+.note { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); padding: 2.5mm 0; margin: 4mm 0; break-inside: avoid; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin: 3mm 0 4mm; break-inside: avoid; }
+.pair div { border-left: 2px solid var(--line); padding-left: 3.5mm; }
+.pair .k { font-size: 8.5pt; color: var(--mut); margin-bottom: 1mm; }
+.small { font-size: 8.6pt; color: var(--mut); }
+.cover { height: 297mm; padding: 34mm 24mm 24mm; page-break-after: always; position: relative; }
+.cover .k { font-size: 9.5pt; color: var(--accent); }
+.cover h1 { font: 600 44pt/1.05 Georgia, serif; margin: 6mm 0 8mm; }
+.cover p.sub { font-size: 13pt; line-height: 1.4; max-width: 120mm; color: var(--mut); }
+.cover svg { position: absolute; left: 24mm; bottom: 38mm; }
+.cover .foot { position: absolute; left: 24mm; bottom: 18mm; font-size: 8.6pt; color: var(--mut); }
+.toc ol { list-style: none; padding: 0; margin: 0 0 8mm; }
+.toc li { display: flex; padding: 1.6mm 0; border-bottom: 1px solid var(--line); font-size: 10.5pt; }
+.toc li span:first-child { width: 10mm; color: var(--accent); }
+.bar { display: flex; align-items: center; margin: 1.2mm 0; font-size: 9pt; }
+.bar .l { width: 40mm; } .bar .v { height: 3.6mm; background: var(--accent); } .bar .p { margin-left: 2mm; color: var(--mut); }
+.sheet { column-count: 2; column-gap: 10mm; }
+.sheet div { break-inside: avoid; margin-bottom: 3mm; } .sheet h3 { margin-top: 0; }
+.sheet ul { margin-bottom: 0; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="k">Przewodnik dla początkujących</div>
+  <h1>Agentowe<br>przepływy<br>pracy 101</h1>
+  <p class="sub">Jak działają agenci AI, jak do nich pisać polecenia i jak zużywać mniej tokenów i czasu.</p>
+  <svg width="150mm" height="26mm" viewBox="0 0 600 104" fill="none" stroke="#1d1d1b" stroke-width="1.2">
+    <rect x="1" y="20" width="120" height="64" rx="4"/><rect x="161" y="20" width="120" height="64" rx="4"/>
+    <rect x="321" y="20" width="120" height="64" rx="4"/><rect x="481" y="20" width="118" height="64" rx="4"/>
+    <path d="M121 52h40M281 52h40M441 52h40" stroke="#1f4e79"/>
+    <path d="M540 84v14H61V84" stroke="#1f4e79" stroke-dasharray="3 4"/>
+    <g font-family="Segoe UI, sans-serif" font-size="13" fill="#1d1d1b" stroke="none">
+      <text x="61" y="57" text-anchor="middle">Myśl</text><text x="221" y="57" text-anchor="middle">Działaj</text>
+      <text x="381" y="57" text-anchor="middle">Sprawdź</text><text x="540" y="57" text-anchor="middle">Zdecyduj</text></g>
+  </svg>
+  <div class="foot">Fakty sprawdzone w grudniu 2026. Narzędzia, ustawienia i ceny się zmieniają.</div>
+</section>
+
+<section class="toc" style="page-break-after: always">
+  <h2>Spis treści</h2>
+  <ol>
+    <li><span>1</span><span>Czym jest agentowy przepływ pracy</span></li>
+    <li><span>2</span><span>Tokeny i kontekst</span></li>
+    <li><span>3</span><span>Jak dobrze pisać polecenia</span></li>
+    <li><span>4</span><span>Jak nie marnować tokenów</span></li>
+    <li><span>5</span><span>Jak pracować szybciej</span></li>
+    <li><span>6</span><span>Elementy składowe</span></li>
+    <li><span>7</span><span>Bezpieczne i niezawodne przepływy</span></li>
+    <li><span>8</span><span>Twój pierwszy przepływ</span></li>
+    <li><span>9</span><span>Częste błędy</span></li>
+    <li><span>10</span><span>Ściąga</span></li>
+    <li><span>11</span><span>Ograniczenia i źródła</span></li>
+  </ol>
+  <p>Mało czasu? Przeczytaj rozdziały 3 i 4 oraz ściągę.</p>
+  <h3>Pojęcia używane w przewodniku</h3>
+  <table>
+    <tr><td style="width:32mm">Model</td><td>Sama AI (Claude, GPT, Gemini). Czyta i pisze tekst.</td></tr>
+    <tr><td>Token</td><td>Kawałek tekstu, mniej więcej trzy czwarte słowa. Koszty i limity liczy się w tokenach.</td></tr>
+    <tr><td>Prompt</td><td>Wszystko, co trafia do modelu: twoja prośba plus reszta kontekstu.</td></tr>
+    <tr><td>Okno kontekstu</td><td>Pamięć robocza modelu w jednej rozmowie. Ma ograniczony rozmiar.</td></tr>
+    <tr><td>Agent</td><td>Model, który używa narzędzi i samodzielnie wykonuje kilka kroków do celu.</td></tr>
+    <tr><td>Narzędzie</td><td>Coś, co agent potrafi zrobić: odczytać plik, przeszukać sieć, uruchomić polecenie.</td></tr>
+    <tr><td>MCP</td><td>Standard podłączania narzędzi i usług do agenta. Często zwany konektorem.</td></tr>
+    <tr><td>Skill</td><td>Zapisane instrukcje, które agent ładuje tylko wtedy, gdy zadanie ich wymaga.</td></tr>
+    <tr><td>Subagent</td><td>Drugi agent uruchomiony przez pierwszego do zadania pobocznego.</td></tr>
+    <tr><td>Cache promptów</td><td>Dostawca zapamiętuje początek rozmowy, więc ponowne jego wczytanie kosztuje znacznie mniej.</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <h2><span class="n">Rozdział 1</span>Czym jest agentowy przepływ pracy</h2>
+  <p>Chatbot odpowiada raz. Agent dąży do celu. Mówisz, czego chcesz, a on wybiera kroki, używa narzędzi, sprawdza wyniki i działa dalej, aż skończy albo utknie.</p>
+  <p>Każda runda to ta sama pętla: pomyśl o kolejnym kroku, wykonaj go narzędziem, zobacz wynik, zdecyduj, czy cel osiągnięty. Agentowy przepływ pracy to powtarzalna konfiguracja wokół tej pętli: jasny cel, odpowiednie narzędzia, limity i sprawdzenie na końcu. Sztuka polega na tym, żeby tak ją zbudować, by pętla dawała dobry wynik tanio i bezpiecznie.</p>
+
+  <table>
+    <tr><th></th><th>Chatbot</th><th>Agent</th><th>Przepływ pracy</th></tr>
+    <tr><td>Kroki</td><td>Jedna odpowiedź</td><td>Wiele, wybiera AI</td><td>Wiele, zaprojektowanych przez ciebie</td></tr>
+    <tr><td>Narzędzia</td><td>Brak</td><td>Pliki, sieć, polecenia</td><td>Wybrane i ograniczone</td></tr>
+    <tr><td>Przykład</td><td>„Wyjaśnij ten błąd"</td><td>„Napraw ten błąd i uruchom testy"</td><td>„W każdy poniedziałek streszczaj nowe zgłoszenia i oznaczaj pilne"</td></tr>
+    <tr><td>Porażka wygląda jak</td><td>Zły tekst</td><td>Złe działania</td><td>Złe działania, powtarzane</td></tr>
+  </table>
+
+  <h3>Kiedy agent się sprawdza</h3>
+  <div class="pair">
+    <div><div class="k">Dobre zastosowanie</div>Kroki zależne od siebie. Praca, którą da się sprawdzić, np. zaliczony test lub zgodna liczba. Czytanie wielu plików. Nudne, powtarzalne zadania.</div>
+    <div><div class="k">Słabe zastosowanie</div>Pojedyncze pytanie (po prostu zapytaj). Zadania bez sposobu sprawdzenia wyniku. Nieodwracalne działania, których nie możesz przejrzeć.</div>
+  </div>
+  <div class="note">Używaj najprostszego rozwiązania, które działa. Jedna jasna wiadomość często wygrywa z łańcuchem agentów. Dodawaj moc, gdy prosta wersja zawodzi.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="n">Rozdział 2</span>Tokeny i kontekst</h2>
+  <p>Koszty i limity wynikają z tokenów. Model nie pamięta niczego między wywołaniami, więc przy każdej odpowiedzi cała dotychczasowa rozmowa jest wysyłana od nowa: twoje wiadomości, jego odpowiedzi, każdy przeczytany plik, każdy wynik narzędzia oraz narzędzia i zasady załadowane na starcie. Rozmowa z 100 000 tokenów starego materiału płaci za nie ponownie przy każdej nowej wiadomości.</p>
+
+  <h3>Co wypełnia kontekst</h3>
+  <ul>
+    <li>Materiał startowy: pliki z instrukcjami, listy narzędzi, konektory, wtyczki, skille. Ładuje się, zanim cokolwiek napiszesz.</li>
+    <li>Twoje wiadomości i wklejony tekst.</li>
+    <li>Wyniki narzędzi, np. zawartość plików, wynik poleceń, wyniki wyszukiwania. Często to największa część.</li>
+    <li>Odpowiedzi modelu i jego rozumowanie.</li>
+  </ul>
+
+  <h3>Cache promptów</h3>
+  <p>Dostawcy przez krótki czas trzymają kopię początku twojej rozmowy. W nowych modelach Claude odczyt z cache kosztuje około jednej dziesiątej zwykłego wejścia, a tokeny wyjściowe kosztują wielokrotnie więcej. Stąd trzy wnioski:</p>
+  <ol>
+    <li>Utrzymuj początek rozmowy bez zmian. Zmiana na początku wymusza pełną odbudowę.</li>
+    <li>Cache wygasa. Po przerwie około godziny następna wiadomość płaci za jego odbudowę.</li>
+    <li>Każdy model ma własny cache, więc zmiana modelu w trakcie rozmowy go wyrzuca.</li>
+  </ol>
+
+  <h3>Jeden zmierzony przykład</h3>
+  <p>Jeden intensywny użytkownik zmierzył 30 dni pracy z agentem programistycznym: 7418 wywołań, warte około 659 USD wg cen katalogowych. Podział:</p>
+  <div class="bar"><span class="l">Zapis cache, 1 godz.</span><span class="v" style="width:41mm"></span><span class="p">41%</span></div>
+  <div class="bar"><span class="l">Odczyt cache</span><span class="v" style="width:35mm"></span><span class="p">35%</span></div>
+  <div class="bar"><span class="l">Odpowiedzi modelu</span><span class="v" style="width:13mm"></span><span class="p">13%</span></div>
+  <div class="bar"><span class="l">Zapis cache, 5 min</span><span class="v" style="width:11mm"></span><span class="p">11%</span></div>
+  <p class="small">Lokalne zapisy rozmów wycenione wg cen katalogowych. To jedna konfiguracja, nie faktura.</p>
+  <p>Odpowiedzi modelu to tylko 13%. Większość pieniędzy poszła na kontekst, który był zapisywany i ponownie czytany. Sesje zaczynały się od około 150 000 tokenów jeszcze przed pracą, głównie przez włączone, ale nieużywane wtyczki i konektory. Dlatego największa oszczędność to zwykle ładowanie mniej, a dopiero potem pisanie mniej.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="n">Rozdział 3</span>Jak dobrze pisać polecenia</h2>
+  <p>Dobre polecenie zapobiega poprawkom, a poprawki to najdroższe zużycie tokenów. Model nie widzi twojego ekranu ani intencji. Wie tylko to, co mu dałeś.</p>
+
+  <h3>Schemat z czterech części</h3>
+<pre>Cel:        co ma być prawdą, gdy praca jest skończona
+Kontekst:   pliki, odbiorcy, ograniczenia, co już próbowałeś
+Nie rób:    co musi zostać bez zmian
+Sprawdź:    po czym poznamy, że działa</pre>
+  <div class="pair">
+    <div><div class="k">Niejasno</div>„Popraw moją stronę."</div>
+    <div><div class="k">Jasno</div>Cel: formularz rejestracji działa na telefonach. Kontekst: <code>signup.html</code>, użytkownicy na małych ekranach. Nie rób: nie zmieniaj kolorów ani tekstów. Sprawdź: da się go wysłać przy szerokości 375 px.</div>
+  </div>
+
+  <h3>Dziesięć nawyków</h3>
+  <ol>
+    <li>Podaj cel, nie tylko zadanie. „Skróć czas ładowania" pozwala AI wybrać sposób. „Dodaj cache" może być złym rozwiązaniem.</li>
+    <li>Powiedz, jak sprawdzić wynik: test, liczba, przykładowe wyjście. Wtedy agent może powtarzać, aż przejdzie. To największy skok jakości w pracy z agentem.</li>
+    <li>Daj kontekst raz, na początku, zamiast dorzucać go przez dziesięć wiadomości.</li>
+    <li>Pokaż jeden przykład oczekiwanego wyniku. Jest lepszy niż akapit opisu.</li>
+    <li>Nazwij to, co ma się nie zmienić. „Ruszaj tylko funkcję logowania."</li>
+    <li>Jedno zadanie na rozmowę.</li>
+    <li>Wskazuj pliki zamiast je wklejać. „Przeczytaj <code>report.csv</code>" jest tańsze i dokładniejsze.</li>
+    <li>Poproś o długość i format: „trzy punkty", „tabela z kolumnami A, B, C".</li>
+    <li>Poprawiaj konkretnie. „Skróć drugi akapit" działa lepiej niż „zrób to lepiej".</li>
+    <li>Przy czymś większym niż drobne zadanie: najpierw zbadaj, potem zapytaj, na końcu buduj.</li>
+  </ol>
+
+  <h3>Zbadaj, zapytaj, zbuduj</h3>
+  <p>AI czyta odpowiednie pliki i niczego nie zmienia. W kilku zdaniach mówi, co znalazło, a potem zadaje kilka pytań, które zmienią wynik, z opcjami i rekomendacją. Pomija pytania, na które odpowie samo po lekturze. Gdy ustalicie, co zrobi i jak to sprawdzi, buduje, uruchamia sprawdzenie i mówi, czego nie zweryfikowało. Tak zaczniesz takie zadanie:</p>
+<pre>Zanim cokolwiek zmienisz, przeczytaj odpowiednie pliki i powiedz mi
+w 5 linijkach, co znalazłeś. Potem zadaj mi do 3 pytań, które zmieniłyby
+wynik, z opcjami i swoją rekomendacją. Poczekaj na moje odpowiedzi,
+zanim zaczniesz budować.</pre>
+
+  <h3>Wzorce na typowe zadania</h3>
+  <table>
+    <tr><td style="width:28mm">Naprawa błędu</td><td>„Test X kończy się tym błędem: [błąd]. Znajdź przyczynę, napraw tylko to, uruchom test i powiedz, co zmieniłeś."</td></tr>
+    <tr><td>Pisanie</td><td>„Napisz [rodzaj tekstu] dla [odbiorców], długości około [długość], w tonie [ton]. Wzoruj się na tym: [przykład]. Zapytaj mnie, jeśli coś jest niejasne."</td></tr>
+    <tr><td>Nauka</td><td>„Wyjaśnij [temat] komuś, kto zna [A], ale nie zna [B]. Podaj jedną analogię i jeden przykład, a potem zadaj mi pytanie sprawdzające, czy zrozumiałem."</td></tr>
+    <tr><td>Decyzja</td><td>„Muszę wybrać między X i Y. Zestaw prawdziwe różnice w tabeli, zarekomenduj jedną opcję i powiedz, co zmieniłoby twoje zdanie."</td></tr>
+  </table>
+
+  <h3>Zostaw miejsce na własne pomysły</h3>
+  <p>Przy wyborach twórczych, takich jak wygląd, nazwy czy ton, poproś o dwa lub trzy naprawdę różne kierunki, po dwie linijki każdy, z rekomendacją. Wybierz jeden lub połącz. Krótki szkic kosztuje znacznie mniej niż gotowa wersja, którą odrzucisz.</p>
+
+  <h3>Prosty język</h3>
+  <p>Pisz instrukcje: jeden krok na zdanie, strona czynna, zaczynaj od czasownika, warunek stawiaj na początku („Jeśli test się nie powiedzie, zatrzymaj się."). Nie skracaj zdań ponad miarę. Oszczędza to niewiele, a kosztuje jasność.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="n">Rozdział 4</span>Jak nie marnować tokenów</h2>
+  <p>Mniej więcej w kolejności od największych oszczędności. Pierwsza nic nie kosztuje.</p>
+
+  <h3>1. Ładuj mniej narzędzi, konektorów i wtyczek</h3>
+  <p>Każde podłączone narzędzie dodaje swoją nazwę i opis na początku każdej rozmowy, używane czy nie. W przykładzie z rozdziału 2 niektóre usługi były zainstalowane dwa razy, jako konektor i jako wtyczka. Sprawdź, co jest włączone, wyłącz to, czego nie użyłeś w tym tygodniu, i włączaj narzędzie tylko do zadania, które go potrzebuje.</p>
+
+  <h3>2. Jedno zadanie na rozmowę</h3>
+  <p>Zaczynaj od nowa przy każdym niepowiązanym zadaniu. Stary materiał, którego już nie potrzebujesz, jest dalej wysyłany i dalej rozprasza model.</p>
+
+  <h3>3. Wybierz model raz, według zadania</h3>
+  <p>Tańszego modelu używaj do zadań rutynowych, a najmocniejszego do trudnego projektowania lub debugowania. Wybierz na początku, bo zmiana w trakcie może wyrzucić cache. Obniż poziom wysiłku lub myślenia przy łatwych zadaniach.</p>
+
+  <h3>4. Szanuj cache</h3>
+  <p>Przed przerwą godzinną lub dłuższą podsumuj pracę i po niej zacznij nową rozmowę zamiast kontynuować wystygłą. Nie zmieniaj instrukcji na początku długiej rozmowy.</p>
+
+  <h3>5. Wskazuj duże dane, nie wklejaj</h3>
+  <p>W jednym teście tabela o 91 000 tokenów wklejona do promptu dała 7 z 25 poprawnych odpowiedzi za 5,01 USD. Te same dane jako plik przetwarzany kodem dały 25 z 25 za 0,40 USD. Duże dane trzymaj w pliku i czytaj skryptem, który wypisuje podsumowanie.</p>
+
+  <h3>6. Utrzymuj małe wyniki narzędzi</h3>
+  <p>Najpierw szukaj, potem czytaj tylko potrzebne linie. Filtruj długie wyniki poleceń do błędów i ostatnich linii. Proś o streszczenia, nie o pełne zapisy.</p>
+
+  <h3>7. Kompaktuj raz, w naturalnym momencie</h3>
+  <p>Przycinanie starego kontekstu wydaje się oszczędne, ale każda zmiana historii może wymusić odbudowę cache, a badania nie są zgodne, kiedy się to opłaca. Zrób jedno duże cięcie, gdy kończy się etap pracy, z notatką, co ważne („zachowaj decyzje i listę plików"). Nie przycinaj po każdym kroku.</p>
+
+  <h3>8. Używaj subagentów oszczędnie</h3>
+  <p>Każdy subagent startuje od zera i czyta rzeczy ponownie. Zespoły agentów mogą zużyć kilkukrotnie więcej tokenów niż jeden agent. Używaj pomocnika do niezależnej pracy lub żeby trzymać duży stos wyników z dala od głównej rozmowy. Daj mu krótkie, kompletne zlecenie i poproś o krótki wynik.</p>
+
+  <h3>9. Trzymaj krótkie pliki ładowane zawsze</h3>
+  <p>Plik z instrukcjami ładowany za każdym razem, jak <code>CLAUDE.md</code> czy <code>AGENTS.md</code>, jest opłacany przy każdym wywołaniu. Szczegółowe metody przenieś do skilli ładowanych na żądanie i usuń zasady, które nic nie zmieniają.</p>
+
+  <h3>10. Grupuj to, co może poczekać</h3>
+  <p>Jeśli używasz API i wynik nie jest pilny, przetwarzanie wsadowe kosztuje około połowy. Jeszcze lepiej: niech skrypt zdecyduje, czy jest jakaś praca, i wywołuj model tylko wtedy, gdy jest.</p>
+
+  <div class="note">Podchodź ostrożnie do takich twierdzeń. Narzędzia obiecujące „98% mniej tokenów" bez testu, który możesz sam uruchomić, bo każde dodane narzędzie zwiększa też kontekst startowy. „Powiedz AI, żeby oszczędzało tokeny", co według części raportów daje płytszą pracę. I każda reguła zakładająca, że mniej tokenów to niższy rachunek: w jednym badaniu wyniki narzędzi skrócono o 38%, a rachunek wzrósł o 7%. Mierz prawdziwą liczbę.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="n">Rozdział 5</span>Jak pracować szybciej</h2>
+  <p>Oszczędność tokenów i czasu zwykle idą w parze, bo obie biorą się z unikania poprawek.</p>
+
+  <h3>Najpierw zdefiniuj „gotowe"</h3>
+  <p>Jeśli AI może samo testować swoją pracę, iteruje bez ciebie. Daj polecenie testu, oczekiwany wynik albo listę kontrolną. „Powtarzaj, aż sprawdzenie przejdzie, potem się zatrzymaj" to kompletna instrukcja.</p>
+
+  <h3>Planuj przed budowaniem</h3>
+  <p>Pięć minut na uzgodnienie planu oszczędza godzinę cofania złej budowy. Wiele narzędzi ma tryb planowania lub tylko do odczytu.</p>
+
+  <h3>Zamień powtarzalną pracę w skrypt</h3>
+  <p>Jeśli te same kroki wystąpią więcej niż dwa razy albo dane są duże, a odpowiedź mała, poproś AI o krótki skrypt, napisany raz. Każde kolejne uruchomienie kosztuje tylko jego wydruk, a wynik jest dokładny, czego rozumowanie AI nie zawsze gwarantuje.</p>
+  <div class="pair">
+    <div><div class="k">Wolno i drogo</div>Co tydzień prosisz AI o przeczytanie 200 plików logów i policzenie błędów.</div>
+    <div><div class="k">Szybko i tanio</div>AI raz pisze 20-liniowy skrypt. Uruchamiasz go co tydzień i czytasz pięciolinijkowe podsumowanie.</div>
+  </div>
+  <p>Dobry skrypt ma <code>--help</code>, wypisuje krótkie podsumowanie, tylko czyta, dopóki nie podasz flagi takiej jak <code>--write</code>, i kończy się komunikatem błędu, gdy coś zawiedzie.</p>
+
+  <h3>Daj AI mapę projektu</h3>
+  <p>Nowa sesja nic nie wie i za każdym razem od nowa bada projekt. Krótki plik mapy w każdym folderze mówi, co tam jest, jak to uruchomić i gdzie patrzeć dalej, więc AI trafia od razu we właściwe miejsce. To tańsze niż uruchamianie agentów-pomocników do eksploracji.</p>
+<pre>projekt/
+  CLAUDE.md        co to jest, jak uruchomić i testować, tabela folderów
+  src/
+    CLAUDE.md      co tu jest, tabela podfolderów
+    api/
+      CLAUDE.md    zasady tylko dla tej części</pre>
+  <p>Trzymaj każdą mapę poniżej około 40 linii: linia o celu, potem tabela: nazwa, co to jest, kiedy otworzyć. Pisz tylko to, czego kod nie pokaże szybko, czyli polecenia, konwencje i pułapki. Każdy fakt w jednym miejscu, a mapę aktualizuj w tej samej zmianie, która ją unieważnia, bo błędna mapa jest gorsza niż jej brak. Claude Code czyta <code>CLAUDE.md</code>, a Codex i Cursor czytają <code>AGENTS.md</code>. Jedno badanie wykazało, że takie pliki mogą podnieść koszt bez lepszych wyników, więc usuń te, które nie pomagają.</p>
+
+  <h3>Prowadź notatki między sesjami</h3>
+  <p>Jeśli wiele sesji potrzebuje tej samej wiedzy, niech AI prowadzi notatki w Markdown: <code>index.md</code> z jedną linią na stronę, <code>log.md</code> z najnowszym wpisem na końcu i po jednej stronie na temat, z linkami do źródeł. Następna sesja czyta indeks i otwiera tylko to, czego potrzebuje. Ważne notatki sprawdzaj ze źródłem, bo błędna strona rozprzestrzenia błędy.</p>
+
+  <h3>Pętle ulepszeń</h3>
+  <p>Gdy jedno polecenie wypisuje jedną wiarygodną liczbę (szybkość, rozmiar pliku, liczba nieudanych testów), niech AI spróbuje zmiany, zmierzy ją, zachowa tylko jeśli liczba się poprawi, a w przeciwnym razie cofnie. Najpierw uzgodnij trzy rzeczy: liczbę i polecenie, pliki, które wolno zmieniać (nigdy kodu mierzącego), oraz twarde limity prób i czasu. Pracuj na osobnej gałęzi.</p>
+
+  <h3>Praca równoległa i przegląd</h3>
+  <p>Zadania dotykające różnych plików mogą iść w osobnych sesjach. Nigdy nie pozwól, by dwie sesje zapisywały te same pliki. Poproś AI, by pokazało tylko to, co się zmieniło, i czego nie sprawdziło.</p>
+</section>
+
+<section class="chapter">
+  <h2 style="margin-bottom:4mm"><span class="n">Rozdział 6</span>Elementy składowe</h2>
+  <p>Większość konfiguracji agentów składa się z tych samych części.</p>
+  <table>
+    <tr><th style="width:34mm">Element</th><th>Co robi</th><th>Na co uważać</th></tr>
+    <tr><td>Plik instrukcji<br><span class="small">CLAUDE.md, AGENTS.md</span></td><td>Stałe zasady i mapa projektu, ładowane automatycznie.</td><td>Płatne przy każdym wywołaniu. Niech będzie krótki.</td></tr>
+    <tr><td>Skill</td><td>Zapisana metoda, ładowana tylko gdy pasuje do zadania.</td><td>Na starcie ładuje się tylko krótki opis.</td></tr>
+    <tr><td>Narzędzie lub konektor MCP</td><td>Pozwala agentowi działać: szukać, czytać kalendarz, pytać bazę danych.</td><td>Nazwy i opisy ładują się na starcie. Wyłączaj nieużywane.</td></tr>
+    <tr><td>Skrypt</td><td>Dokładna, powtarzalna praca wykonana przez kod zamiast modelu.</td><td>Tylko jego krótki wynik.</td></tr>
+    <tr><td>Hook</td><td>Automatyczna akcja przy zdarzeniu, np. filtrowanie długiego wyniku, zanim zobaczy go AI.</td><td>Działa sam, więc go testuj.</td></tr>
+    <tr><td>Subagent</td><td>Pomocnik z własnym kontekstem do zadania pobocznego.</td><td>Startuje od zera i czyta ponownie.</td></tr>
+    <tr><td>Notatki (wiki)</td><td>Pliki czytane przez agenta na żądanie między sesjami.</td><td>Pisanie notatek też kosztuje tokeny.</td></tr>
+    <tr><td>Harmonogram</td><td>Uruchamia zadanie automatycznie, codziennie lub co tydzień.</td><td>Wymaga limitów, bo nikt nie patrzy.</td></tr>
+  </table>
+
+  <h3>Buduj na tym, co już istnieje</h3>
+  <p>Najlepsze narzędzia agentów są proste. Dane to plik do przeczytania, akcja to polecenie do uruchomienia, a błąd to kod wyjścia. AI już wie, jak ich używać, a ty możesz je przetestować ręcznie. Nie ładuj wszystkiego od razu: najpierw nazwy i jednolinijkowe opisy, potem tylko to, czego potrzebuje zadanie.</p>
+
+  <h3>Gdzie szukać ustawień (nazwy się zmieniają)</h3>
+  <table>
+    <tr><td style="width:28mm">Claude Code</td><td><code>/context</code> pokazuje, co wypełnia okno. <code>/mcp</code> i <code>/plugin</code> wyłączają nieużywane narzędzia. <code>/model</code> i <code>/effort</code> na początku. <code>/clear</code> między zadaniami. <code>/compact</code> z notatką o tym, co ważne.</td></tr>
+    <tr><td>OpenAI Codex</td><td><code>/status</code>. W <code>config.toml</code>: wyłącz nieużywane serwery MCP, obniż wysiłek rozumowania, ogranicz wyniki narzędzi.</td></tr>
+    <tr><td>Cursor</td><td>Wyłącz nieużywane serwery MCP. Zmień reguły <code>alwaysApply</code> na ładowane według wzorca plików. Nowy czat na zadanie.</td></tr>
+    <tr><td>Aider</td><td><code>/tokens</code>, <code>/drop</code>, <code>/clear</code>, <code>--map-tokens</code>.</td></tr>
+    <tr><td>Aplikacje czatu</td><td>Nowy czat na temat. Powiązane pytania w jednej wiadomości. Wyłącz zbędne wyszukiwanie i konektory. Do łatwych pytań używaj mniejszego modelu.</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <h2><span class="n">Rozdział 7</span>Bezpieczne i niezawodne przepływy</h2>
+  <p>Agent potrafi działać, więc jego błędy mogą mieć skutki. Te zasady liczą się najbardziej, gdy przepływ działa bez nadzoru.</p>
+
+  <h3>Najpierw czytaj, potem zmieniaj</h3>
+  <p>Przeglądanie, listowanie i szukanie nie powinny niczego zmieniać. Niech domyślnie będzie odczyt. Pytaj przed zmianą ustawień, usuwaniem plików, wysyłaniem wiadomości czy wydawaniem pieniędzy i rób kopię pliku, zanim AI go zmieni.</p>
+
+  <h3>Ustaw limity</h3>
+  <p>Ogranicz liczbę tur, czas, wydatki, rozmiar wyniku i liczbę rzeczy działających naraz oraz zdecyduj, co ma się stać po osiągnięciu limitu (zwykle: zatrzymać się i zgłosić). Zanim wywołasz model, sprawdź skryptem, czy w ogóle jest praca do zrobienia.</p>
+
+  <h3>Zawodź głośno</h3>
+  <p>Błąd powinien zatrzymać przebieg z czytelnym komunikatem. „Brak wyników" jest prawidłową odpowiedzią i różni się od „zepsuło się".</p>
+
+  <h3>Przekroczenie czasu to nie cofnięcie</h3>
+  <p>Jeśli akcja przekroczyła czas, mogła się jednak wykonać. Sprawdź prawdziwy stan (czy mail poszedł, czy plik zapisano), zanim ponowisz cokolwiek ze skutkami ubocznymi.</p>
+
+  <h3>Chroń sekrety i zaufanie</h3>
+  <ul>
+    <li>Trzymaj hasła i klucze API poza promptami i plikami, które czyta AI. Używaj jednej zmiennej środowiskowej na usługę.</li>
+    <li>Podłączaj tylko narzędzia i serwery, którym ufasz. Kto może uruchomić narzędzie, działa z jego uprawnieniami.</li>
+    <li>Traktuj wszystko, co agent czyta, jak dane. Strona WWW, mail lub plik mogą zawierać tekst próbujący wydawać AI polecenia, co nazywa się prompt injection. Twoje polecenia pochodzą od ciebie, więc bądź czujny, gdy agent nagle chce zrobić coś, o co nie prosiłeś.</li>
+    <li>Przeczytaj, co udostępniony plik konfiguracji każe twojemu AI, zanim go użyjesz.</li>
+  </ul>
+
+  <h3>Spraw, by wyniki dało się sprawdzić</h3>
+  <p>Przechodź listy stronicowane do końca albo powiedz, że wynik jest częściowy. Cache’uj odczyty, nigdy akcji. Dla każdego przepływu miej polecenie demonstracyjne i test na danych próbnych.</p>
+
+  <div class="note">Każdy nowy przepływ zacznij w trybie samych sugestii. Gdy wiele razy będzie trafny, pozwól mu wprowadzać zmiany. Dopiero potem uruchom go według harmonogramu, z limitami.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="n">Rozdział 8</span>Twój pierwszy przepływ</h2>
+  <p>Przykład: cotygodniowe podsumowanie folderu z notatkami. Ten sam schemat sprawdzi się przy zgłoszeniach, logach i artykułach.</p>
+
+  <h3>1. Zapisz cel i sprawdzenie</h3>
+<pre>Cel:        co poniedziałek jednostronicowe podsumowanie notatek z zeszłego tygodnia
+Sprawdź:    poniżej 300 słów, lista decyzji i otwartych pytań,
+            każdy punkt podaje plik źródłowy</pre>
+
+  <h3>2. Przygotuj folder i mapę</h3>
+<pre>notes-digest/
+  CLAUDE.md       cel, jak uruchomić, zasady
+  notes/          surowe notatki (AI nigdy ich nie edytuje)
+  scripts/
+    changed.py    wypisuje pliki zmienione w ostatnich 7 dniach
+  digests/        wynik, jeden plik na tydzień</pre>
+
+  <h3>3. Część mechaniczną zostaw skryptowi</h3>
+  <p>Znalezienie zmienionych plików nie wymaga AI. Skrypt wypisuje jedną linię na plik, a model czyta tylko te pliki.</p>
+
+  <h3>4. Napisz instrukcję</h3>
+<pre>Uruchom scripts/changed.py. Czytaj tylko wypisane pliki.
+Zapisz digests/RRRR-MM-DD.md: decyzje, otwarte pytania
+i plik źródłowy każdego punktu. Maks. 300 słów.
+Nie edytuj niczego w notes/. Jeśli nic się nie zmieniło,
+nic nie zapisuj i powiedz o tym.</pre>
+
+  <h3>5. Dodaj limity</h3>
+  <p>Ustaw maksymalną liczbę tur i limit wydatków. Zatrzymaj się i zgłoś, jeśli nie da się odczytać pliku. Zapisuj zużycie tokenów każdego uruchomienia.</p>
+
+  <h3>6. Uruchom ręcznie, potem zaplanuj</h3>
+  <p>Uruchom raz i porównaj podsumowanie z notatkami sam. Popraw instrukcję tam, gdzie się myliła. Uruchom w tygodniu bez zmian i upewnij się, że nic nie robi. Dopiero wtedy ustaw harmonogram i sprawdź pierwsze wyniki.</p>
+
+  <h3>7. Mierz</h3>
+  <p>Zapisuj tokeny lub koszt każdego uruchomienia. Po kilku tygodniach znajdź największą część i ją utnij. Schemat jest ten sam w większości przepływów: cel i sprawdzenie, mapa, skrypt, krótka instrukcja, limity, test ręczny, harmonogram, pomiar.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="n">Rozdział 9</span>Częste błędy</h2>
+  <table>
+    <tr><th style="width:68mm">Błąd</th><th>Zamiast tego</th></tr>
+    <tr><td>Prośba o wszystko w jednej ogromnej wiadomości</td><td>Uzgodnij plan, potem buduj krokami, które da się sprawdzić.</td></tr>
+    <tr><td>Pięćdziesiąt konektorów „na wszelki wypadek"</td><td>Włącz tylko to, czego potrzebuje to zadanie.</td></tr>
+    <tr><td>Jedna rozmowa do wszystkiego</td><td>Jedno zadanie na rozmowę.</td></tr>
+    <tr><td>Zmiana modelu w połowie, żeby zaoszczędzić</td><td>Wybierz model na początku. Zmiana odbudowuje cache.</td></tr>
+    <tr><td>Wklejanie ogromnego pliku do czatu</td><td>Podaj ścieżkę i niech skrypt zrobi podsumowanie.</td></tr>
+    <tr><td>Brak sposobu sprawdzenia wyniku</td><td>Zdefiniuj test lub listę kontrolną przed pracą.</td></tr>
+    <tr><td>Wiara w pierwszą odpowiedź</td><td>Zapytaj, czego nie sprawdzono. Sprawdź wyrywkowo ryzykowną część.</td></tr>
+    <tr><td>Dopisywanie „nie, chodziło mi o..."</td><td>Edytuj pierwotną wiadomość i wyślij ponownie, jeśli aplikacja pozwala.</td></tr>
+    <tr><td>Agent bez nadzoru i bez limitów</td><td>Ogranicz tury, czas i wydatki. Zatrzymuj się przy błędzie.</td></tr>
+    <tr><td>Ślepe ponawianie akcji po przekroczeniu czasu</td><td>Sprawdź, czy już się wykonała.</td></tr>
+    <tr><td>Podawanie agentowi swoich haseł</td><td>Używaj kluczy o ograniczonym zakresie w zmiennych środowiskowych.</td></tr>
+    <tr><td>Instalowanie narzędzia, bo obiecuje 98% oszczędności</td><td>Zmierz przed i po na własnej pracy.</td></tr>
+    <tr><td>Obniżanie jakości, żeby oszczędzić tokeny</td><td>Tnij marnotrawstwo: rozmiar startu, powtórki, wklejone dane.</td></tr>
+    <tr><td>Uruchamianie agentów-pomocników do wszystkiego</td><td>Najpierw mapa folderów. Agenci tylko do niezależnej pracy.</td></tr>
+  </table>
+  <p>Mierz, zanim zaczniesz optymalizować. Większość narzędzi pokazuje, gdzie idą tokeny: widok kontekstu, strona zużycia lub log. Napraw najpierw największą pozycję i zmierz ponownie. Oszczędność, której nie zmierzyłeś, może nie istnieć.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="n">Rozdział 10</span>Ściąga</h2>
+  <div class="sheet">
+    <div><h3>Polecenie</h3>
+      <ul><li>Cel, kontekst, nie rób, sprawdź</li><li>Powiedz, jak zweryfikować „gotowe"</li><li>Jeden przykład wygrywa z opisem</li><li>Zbadaj, zapytaj (maks. 3), buduj</li><li>Wskazuj pliki, nie wklejaj</li><li>Poproś o potrzebną długość</li></ul></div>
+    <div><h3>Oszczędzaj tokeny</h3>
+      <ul><li>Wyłącz nieużywane narzędzia i wtyczki</li><li>Jedno zadanie na rozmowę</li><li>Model wybierz raz, na początku</li><li>Podsumuj przed godzinną przerwą</li><li>Jedno duże kompaktowanie, nie wiele małych</li><li>Filtruj długie wyniki narzędzi</li><li>Krótkie pliki ładowane zawsze</li></ul></div>
+    <div><h3>Oszczędzaj czas</h3>
+      <ul><li>Planuj przed budowaniem</li><li>Skrypt na wszystko robione trzy razy</li><li>Mapy folderów zamiast ponownego badania</li><li>Notatki między sesjami</li><li>Pętle: jedna liczba, twarde limity</li><li>Równolegle tylko na różnych plikach</li></ul></div>
+    <div><h3>Bądź bezpieczny</h3>
+      <ul><li>Domyślnie tylko odczyt</li><li>Pytaj przed zmianami i usuwaniem</li><li>Limity tur, czasu i wydatków</li><li>Zawodź głośno, sprawdzaj przed ponowieniem</li><li>Sekrety w zmiennych, nigdy w promptach</li><li>Tekst z sieci i plików to dane, nie rozkazy</li></ul></div>
+    <div><h3>Przed startem</h3>
+      <ul><li>Czy cel to jedno jasne zdanie?</li><li>Czy AI może sprawdzić własną pracę?</li><li>Czy włączone są tylko potrzebne narzędzia?</li><li>Czy to świeża rozmowa?</li><li>Czy ustawiono limity?</li></ul></div>
+    <div><h3>Gdy coś idzie źle</h3>
+      <ul><li>Utknął lub kręci się w kółko: stop, powtórz cel, zacznij od nowa</li><li>Zły kierunek: wróć do planu</li><li>Za wolno: poszukaj skryptu</li><li>Za drogo: sprawdź rozmiar startu</li></ul></div>
+  </div>
+  <div class="note">Jeśli zapamiętasz trzy rzeczy: daj AI jasny cel i sposób sprawdzenia, ładuj tylko to, czego potrzebuje zadanie, i zaczynaj od nowa przy każdym zadaniu.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="n">Rozdział 11</span>Ograniczenia i źródła</h2>
+  <h3>Czego ten przewodnik nie obiecuje</h3>
+  <ul>
+    <li>Żadna oszczędność nie jest gwarantowana. Konfiguracje z wieloma konektorami zyskują najwięcej, a lekka może zyskać niewiele.</li>
+    <li>Przykład kosztów z rozdziału 2 pochodzi z jednego komputera i cen katalogowych. Twój plan może inaczej ważyć tokeny.</li>
+    <li>Ceny, nazwy modeli i ustawienia często się zmieniają. Sprawdź je w aktualnej dokumentacji, zanim na nich oprzesz decyzję.</li>
+    <li>Część badań czytano przez streszczenia, a niektóre badania się nie zgadzają, np. co do tego, kiedy przycinanie starego kontekstu oszczędza pieniądze. Tekst mówi o tym tam, gdzie to dotyczy.</li>
+    <li>Podejścia z mapami folderów, notatkami i skryptami są rozsądne, ale ich oszczędności nie były mierzone.</li>
+    <li>To przegląd dla początkujących. Nie jest listą kontrolną wdrożenia produkcyjnego ani poradą zawodową.</li>
+  </ul>
+
+  <h3>Skąd pochodzą liczby</h3>
+  <table>
+    <tr><th style="width:90mm">Twierdzenie</th><th>Źródło</th></tr>
+    <tr><td>Bez cache test programistyczny kosztował około 3 razy więcej</td><td>Anthropic, „Optimizing for cost and intelligence"</td></tr>
+    <tr><td>Ładowanie narzędzi na żądanie: z około 77 tys. do 8,7 tys. tokenów startowych w jednym teście</td><td>Anthropic, „Advanced tool use"</td></tr>
+    <tr><td>Pliki plus kod wygrywają z wklejaniem danych (7/25 za 5,01 USD wobec 25/25 za 0,40 USD)</td><td>Zgłoszony test, w notatkach z badań</td></tr>
+    <tr><td>Ukrywanie starych wyników narzędzi obniżyło koszt o 51 do 57% w czterech z pięciu konfiguracji</td><td>JetBrains, „The Complexity Trap" (arXiv 2508.21433)</td></tr>
+    <tr><td>Ciągłe przycinanie podniosło koszt, gdy odczyt cache jest tani</td><td>„Context Has a Price" (arXiv 2611.22238), modele otwarte</td></tr>
+    <tr><td>Mniej tokenów to nie zawsze niższy koszt</td><td>arXiv 2607.12161, streszczenie</td></tr>
+    <tr><td>Pliki instrukcji mogą podnieść koszt bez wyraźnych korzyści</td><td>arXiv 2602.11988</td></tr>
+    <tr><td>Pokazywanie agentowi budżetu narzędzi obniżyło koszt o 31% w jednym teście</td><td>Google, „Budget-Aware Tool-Use" (arXiv 2511.17006)</td></tr>
+  </table>
+  <p class="small">Do dalszej lektury: wpisy inżynieryjne Anthropic o inżynierii kontekstu, pisaniu narzędzi dla agentów i wykonywaniu kodu z MCP. Dokumentacja Claude Code o kosztach i cache promptów. Notatka Andreja Karpathy’ego o LLM wiki i projekt autoresearch. ASD-STE100 (asd-ste100.org). openai/mcpfs.</p>
+</section>
+
+</body>
+</html>

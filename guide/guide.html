@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agentic workflows 101</title>
+<style>
+@page { size: A4; margin: 20mm 20mm 20mm 20mm;
+  @bottom-right { content: counter(page); font: 8.5pt "Segoe UI", sans-serif; color: #8c8c88; } }
+@page :first { margin: 0; @bottom-right { content: none; } }
+:root { --ink:#1d1d1b; --mut:#66655f; --line:#dedcd6; --soft:#f5f4f0; --accent:#1f4e79; }
+* { box-sizing: border-box; }
+body { font: 10pt/1.5 "Segoe UI", Calibri, Arial, sans-serif; color: var(--ink); margin: 0; }
+h1,h2,h3 { margin: 0; font-weight: 600; }
+h2 { font: 600 21pt/1.15 Georgia, serif; margin: 0 0 6mm; }
+h2 .n { font: 400 10pt "Segoe UI", sans-serif; color: var(--accent); display:block; margin-bottom: 2mm; letter-spacing: .02em; }
+h3 { font-size: 10.5pt; margin: 5.5mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.6mm; }
+ul,ol { margin: 0 0 3mm; padding-left: 5.5mm; } li { margin-bottom: 1mm; }
+section.chapter { page-break-before: always; }
+code { font: 9pt Consolas, monospace; background: var(--soft); padding: 0 1mm; border-radius: 2px; }
+pre { font: 8.8pt/1.45 Consolas, monospace; background: var(--soft); border: 1px solid var(--line); padding: 3mm 4mm; border-radius: 4px; white-space: pre-wrap; margin: 2mm 0 4mm; break-inside: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 2mm 0 4mm; font-size: 9.4pt; }
+th { text-align: left; font-weight: 600; color: var(--mut); border-bottom: 1px solid var(--ink); padding: 1.5mm 3mm 1.5mm 0; }
+td { border-bottom: 1px solid var(--line); padding: 1.6mm 3mm 1.6mm 0; vertical-align: top; }
+tr { break-inside: avoid; }
+.note { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); padding: 2.5mm 0; margin: 4mm 0; break-inside: avoid; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin: 3mm 0 4mm; break-inside: avoid; }
+.pair div { border-left: 2px solid var(--line); padding-left: 3.5mm; }
+.pair .k { font-size: 8.5pt; color: var(--mut); margin-bottom: 1mm; }
+.small { font-size: 8.6pt; color: var(--mut); }
+.cover { height: 297mm; padding: 34mm 24mm 24mm; page-break-after: always; position: relative; }
+.cover .k { font-size: 9.5pt; color: var(--accent); }
+.cover h1 { font: 600 44pt/1.05 Georgia, serif; margin: 6mm 0 8mm; }
+.cover p.sub { font-size: 13pt; line-height: 1.4; max-width: 120mm; color: var(--mut); }
+.cover svg { position: absolute; left: 24mm; bottom: 38mm; }
+.cover .foot { position: absolute; left: 24mm; bottom: 18mm; font-size: 8.6pt; color: var(--mut); }
+.toc ol { list-style: none; padding: 0; margin: 0 0 8mm; }
+.toc li { display: flex; padding: 1.6mm 0; border-bottom: 1px solid var(--line); font-size: 10.5pt; }
+.toc li span:first-child { width: 10mm; color: var(--accent); }
+.bar { display: flex; align-items: center; margin: 1.2mm 0; font-size: 9pt; }
+.bar .l { width: 40mm; } .bar .v { height: 3.6mm; background: var(--accent); } .bar .p { margin-left: 2mm; color: var(--mut); }
+.sheet { column-count: 2; column-gap: 10mm; }
+.sheet div { break-inside: avoid; margin-bottom: 3mm; } .sheet h3 { margin-top: 0; }
+.sheet ul { margin-bottom: 0; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="k">A beginner's guide</div>
+  <h1>Agentic<br>workflows<br>101</h1>
+  <p class="sub">How AI agents work, how to prompt them, and how to spend fewer tokens and less time.</p>
+  <svg width="150mm" height="26mm" viewBox="0 0 600 104" fill="none" stroke="#1d1d1b" stroke-width="1.2">
+    <rect x="1" y="20" width="120" height="64" rx="4"/><rect x="161" y="20" width="120" height="64" rx="4"/>
+    <rect x="321" y="20" width="120" height="64" rx="4"/><rect x="481" y="20" width="118" height="64" rx="4"/>
+    <path d="M121 52h40M281 52h40M441 52h40" stroke="#1f4e79"/>
+    <path d="M540 84v14H61V84" stroke="#1f4e79" stroke-dasharray="3 4"/>
+    <g font-family="Segoe UI, sans-serif" font-size="13" fill="#1d1d1b" stroke="none">
+      <text x="61" y="57" text-anchor="middle">Think</text><text x="221" y="57" text-anchor="middle">Act</text>
+      <text x="381" y="57" text-anchor="middle">Look</text><text x="540" y="57" text-anchor="middle">Decide</text></g>
+  </svg>
+  <div class="foot">Facts checked December 2026. Tools, settings and prices change.</div>
+</section>
+
+<section class="toc" style="page-break-after: always">
+  <h2>Contents</h2>
+  <ol>
+    <li><span>1</span><span>What an agentic workflow is</span></li>
+    <li><span>2</span><span>Tokens and context</span></li>
+    <li><span>3</span><span>How to prompt well</span></li>
+    <li><span>4</span><span>How to stop wasting tokens</span></li>
+    <li><span>5</span><span>How to work faster</span></li>
+    <li><span>6</span><span>The building blocks</span></li>
+    <li><span>7</span><span>Safe and reliable workflows</span></li>
+    <li><span>8</span><span>Your first workflow</span></li>
+    <li><span>9</span><span>Common mistakes</span></li>
+    <li><span>10</span><span>Cheat sheet</span></li>
+    <li><span>11</span><span>Limits and sources</span></li>
+  </ol>
+  <p>Short on time? Read chapters 3 and 4 and the cheat sheet.</p>
+  <h3>Terms used in this guide</h3>
+  <table>
+    <tr><td style="width:32mm">Model</td><td>The AI itself (Claude, GPT, Gemini). It reads text and writes text.</td></tr>
+    <tr><td>Token</td><td>A piece of text, about three quarters of a word. Cost and limits are counted in tokens.</td></tr>
+    <tr><td>Prompt</td><td>Everything sent to the model: your request plus the rest of the context.</td></tr>
+    <tr><td>Context window</td><td>The model's working memory for one conversation. It has a size limit.</td></tr>
+    <tr><td>Agent</td><td>A model that uses tools and takes several steps on its own toward a goal.</td></tr>
+    <tr><td>Tool</td><td>Something an agent can do: read a file, search the web, run a command.</td></tr>
+    <tr><td>MCP</td><td>A standard way to plug tools and services into an agent. Often called a connector.</td></tr>
+    <tr><td>Skill</td><td>Saved instructions that the agent loads only when the task needs them.</td></tr>
+    <tr><td>Subagent</td><td>A second agent started by the first one for a side task.</td></tr>
+    <tr><td>Prompt cache</td><td>The provider remembers the start of your conversation, so re-reading it costs far less.</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <h2><span class="n">Chapter 1</span>What an agentic workflow is</h2>
+  <p>A chatbot answers once. An agent works toward a goal. You say what you want, and it picks the steps, uses tools, checks the results and keeps going until it finishes or gets stuck.</p>
+  <p>Each round has the same loop: think about the next step, act with a tool, look at what came back, decide whether the goal is met. An agentic workflow is a repeatable setup around that loop: a clear goal, the right tools, limits, and a check at the end. The skill is in building that setup so the loop gets the right result cheaply and safely.</p>
+
+  <table>
+    <tr><th></th><th>Chatbot</th><th>Agent</th><th>Workflow</th></tr>
+    <tr><td>Steps</td><td>One answer</td><td>Many, chosen by the AI</td><td>Many, designed by you</td></tr>
+    <tr><td>Tools</td><td>None</td><td>Files, web, commands</td><td>Chosen and limited</td></tr>
+    <tr><td>Example</td><td>"Explain this error"</td><td>"Fix this bug and run the tests"</td><td>"Each Monday, summarize new tickets and flag urgent ones"</td></tr>
+    <tr><td>Failure looks like</td><td>Wrong text</td><td>Wrong actions</td><td>Wrong actions, repeated</td></tr>
+  </table>
+
+  <h3>When an agent fits</h3>
+  <div class="pair">
+    <div><div class="k">Good fit</div>Steps that depend on each other. Work you can check, such as a passing test or a matching number. Reading many files. Boring repeated tasks.</div>
+    <div><div class="k">Poor fit</div>A single question (just ask it). Tasks with no way to check the result. Irreversible actions you cannot review.</div>
+  </div>
+  <div class="note">Use the simplest thing that works. One clear message often beats a chain of agents. Add power when the simple version fails.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="n">Chapter 2</span>Tokens and context</h2>
+  <p>Cost and limits both come from tokens. A model has no memory between calls, so each time it answers, the whole conversation so far is sent again: your messages, its replies, every file it read, every tool result, and the tools and rules loaded at the start. A conversation carrying 100,000 tokens of old material pays for them again on every new message.</p>
+
+  <h3>What fills the context</h3>
+  <ul>
+    <li>Startup material: instruction files, tool lists, connectors, plugins, skills. It loads before you type anything.</li>
+    <li>Your messages and any pasted text.</li>
+    <li>Tool results such as file contents, command output and search results. This is often the largest part.</li>
+    <li>The model's answers and its reasoning.</li>
+  </ul>
+
+  <h3>The prompt cache</h3>
+  <p>Providers keep a cached copy of the start of your conversation for a short time. On recent Claude models, reading from the cache costs about a tenth of normal input, and output tokens cost many times more than that. Three things follow:</p>
+  <ol>
+    <li>Keep the start of the conversation stable. Changing it early forces a full rebuild.</li>
+    <li>The cache expires. After a pause of about an hour, the next message pays to rebuild it.</li>
+    <li>Each model has its own cache, so switching model mid-conversation throws it away.</li>
+  </ol>
+
+  <h3>One measured example</h3>
+  <p>One heavy user measured 30 days of coding-agent use: 7,418 calls, worth about $659 at list prices. The split:</p>
+  <div class="bar"><span class="l">Cache writes, 1 hour</span><span class="v" style="width:41mm"></span><span class="p">41%</span></div>
+  <div class="bar"><span class="l">Cache reads</span><span class="v" style="width:35mm"></span><span class="p">35%</span></div>
+  <div class="bar"><span class="l">Model output</span><span class="v" style="width:13mm"></span><span class="p">13%</span></div>
+  <div class="bar"><span class="l">Cache writes, 5 minutes</span><span class="v" style="width:11mm"></span><span class="p">11%</span></div>
+  <p class="small">Local transcripts priced at list rates. It is one setup, not an invoice.</p>
+  <p>The model's answers were only 13%. Most of the money went to context being stored and re-read. Sessions began at about 150,000 tokens before any work, mostly from plugins and connectors that were on but unused. So the biggest saving is usually loading less, and writing less comes second.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="n">Chapter 3</span>How to prompt well</h2>
+  <p>A good prompt prevents rework, and rework is the most expensive use of tokens. The model cannot see your screen or your intent. It knows what you gave it.</p>
+
+  <h3>The four-part shape</h3>
+<pre>Goal:     what must be true when the work is done
+Context:  files, audience, limits, what you already tried
+Do not:   what must stay the same
+Check:    how we will know it works</pre>
+  <div class="pair">
+    <div><div class="k">Vague</div>"Make my website better."</div>
+    <div><div class="k">Clear</div>Goal: the signup form works on phones. Context: <code>signup.html</code>, users on small screens. Do not: change colors or text. Check: I can submit it at 375 px wide.</div>
+  </div>
+
+  <h3>Ten habits</h3>
+  <ol>
+    <li>State the goal, not only the task. "Reduce load time" lets the AI choose how. "Add a cache" may be the wrong fix.</li>
+    <li>Say how to check the result: a test, a number, a sample output. Then the agent can repeat until it passes. This is the biggest upgrade for agent work.</li>
+    <li>Give context once, at the start, instead of dripping it out over ten messages.</li>
+    <li>Show one example of the output you want. It beats a paragraph of description.</li>
+    <li>Name what must not change. "Only touch the login function."</li>
+    <li>Keep one task per conversation.</li>
+    <li>Point to files instead of pasting them. "Read <code>report.csv</code>" is cheaper and more accurate.</li>
+    <li>Ask for the length and format you want: "three bullets", "a table with columns A, B, C".</li>
+    <li>Correct specifically. "Shorten the second paragraph" works better than "make it better".</li>
+    <li>For anything bigger than a small task, research, ask, then build.</li>
+  </ol>
+
+  <h3>Research, ask, build</h3>
+  <p>The AI reads the relevant files and changes nothing. It reports what it found in a few lines, then asks the few questions that would change the result, with options and a recommendation. It skips any question it could answer by reading. Once you agree on what it will make and how it will check it, it builds and runs the check, and it says what it did not verify. To start a task this way:</p>
+<pre>Before changing anything, read the relevant files and tell me
+what you found in 5 lines. Then ask me up to 3 questions that
+would change the result, with options and your recommendation.
+Wait for my answers before you build.</pre>
+
+  <h3>Patterns for common jobs</h3>
+  <table>
+    <tr><td style="width:28mm">Fix a bug</td><td>"Test X fails with this error: [error]. Find the cause, fix only that, run the test, and tell me what you changed."</td></tr>
+    <tr><td>Write something</td><td>"Write a [type] for [audience], about [length], in [tone]. Use this as a model: [example]. Ask me if anything is unclear."</td></tr>
+    <tr><td>Learn something</td><td>"Explain [topic] to someone who knows [A] but not [B]. Give one analogy and one example, then ask me one question to check I understood."</td></tr>
+    <tr><td>Decide</td><td>"I must choose between X and Y. Put the real differences in a table, recommend one, and say what would change your mind."</td></tr>
+  </table>
+
+  <h3>Leave room for your own ideas</h3>
+  <p>For creative choices such as design, names or tone, ask for two or three directions that really differ, two lines each, with a recommendation. Pick one or mix them. A short sketch costs far less than a finished version you reject.</p>
+
+  <h3>Plain English</h3>
+  <p>Write instructions with one step per sentence, in the active voice, starting with the verb and putting the condition first ("If the test fails, stop."). Keep small words like "the" and "a". Dropping them saves little and costs clarity.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="n">Chapter 4</span>How to stop wasting tokens</h2>
+  <p>Roughly in order of how much they save. The first costs nothing.</p>
+
+  <h3>1. Load fewer tools, connectors and plugins</h3>
+  <p>Every connected tool adds its name and description to the start of every conversation, used or not. In the example from chapter 2, some services were installed twice, once as a connector and once as a plugin. List what is enabled, turn off anything you did not use this week, and switch a tool on only for the task that needs it.</p>
+
+  <h3>2. One task per conversation</h3>
+  <p>Start fresh for each unrelated task. Old material you no longer need is still re-sent, and it still distracts the model.</p>
+
+  <h3>3. Pick the model once, by the job</h3>
+  <p>Use the cheaper model for routine work and the strongest one for hard design or debugging. Choose at the start, because switching mid-way can discard the cache. Lower the effort or thinking setting for easy tasks.</p>
+
+  <h3>4. Respect the cache</h3>
+  <p>Before a break of an hour or more, wrap up and start a new conversation afterwards instead of continuing a cold one. Avoid editing the instructions at the top of a long conversation.</p>
+
+  <h3>5. Point to big data</h3>
+  <p>In one test, a 91,000-token table pasted into the prompt got 7 of 25 answers right at $5.01. The same data as a file, processed with code, got 25 of 25 at $0.40. Put large data in a file and read it with a script that prints a summary.</p>
+
+  <h3>6. Keep tool output small</h3>
+  <p>Search first, then read only the lines you need. Filter long command output down to errors and the last few lines. Ask for summaries, not transcripts.</p>
+
+  <h3>7. Compact once, at a natural break</h3>
+  <p>Trimming old context feels thrifty, but each change to the history can force a cache rebuild, and studies disagree on when pruning pays off. Make one big cut when a phase of work ends, with a note on what matters ("keep the decisions and the file list"). Do not trim after every step.</p>
+
+  <h3>8. Use subagents sparingly</h3>
+  <p>Each subagent starts blank and reads things again. Agent teams can use several times the tokens of a single agent. Use a helper for independent work, or to keep a large pile of output away from the main conversation. Give it a short, complete brief and ask for a short result.</p>
+
+  <h3>9. Keep always-loaded files short</h3>
+  <p>An instruction file that loads every time, such as <code>CLAUDE.md</code> or <code>AGENTS.md</code>, is paid for on every call. Move detailed methods into on-demand skills and delete rules that change nothing.</p>
+
+  <h3>10. Batch what can wait</h3>
+  <p>If you use an API and the result is not urgent, batch processing costs about half. Better still, let a script decide whether there is any work, and call the model only when there is.</p>
+
+  <div class="note">Treat these claims with caution. "98% fewer tokens" tools with no benchmark you can run, since each added tool also adds startup context. "Tell the AI to save tokens", which some reports link to shallower work. And any rule that assumes fewer tokens means a lower bill: one study cut tool output by 38% and the bill rose 7%. Measure the real number.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="n">Chapter 5</span>How to work faster</h2>
+  <p>Saving tokens and saving time mostly go together, since both come from avoiding rework.</p>
+
+  <h3>Define "done" first</h3>
+  <p>If the AI can test its own work, it iterates without you. Give it a test command, an expected output or a checklist. "Repeat until the check passes, then stop" is a complete instruction.</p>
+
+  <h3>Plan before building</h3>
+  <p>Five minutes spent agreeing on a plan saves an hour of undoing the wrong build. Many tools have a plan or read-only mode for this.</p>
+
+  <h3>Turn repeated work into a script</h3>
+  <p>If the same steps will happen more than twice, or the data is large and the answer small, have the AI write a short script once. Each later run costs only its printed output, and it gives exact results, which AI reasoning does not always do.</p>
+  <div class="pair">
+    <div><div class="k">Slow and costly</div>Ask the AI to read 200 log files and count the errors every week.</div>
+    <div><div class="k">Fast and cheap</div>Have the AI write a 20-line script once. Run it weekly and read the five-line summary.</div>
+  </div>
+  <p>A good script has <code>--help</code>, prints a short summary, only reads unless you pass a flag such as <code>--write</code>, and exits with an error message on failure.</p>
+
+  <h3>Give the AI a map of the project</h3>
+  <p>A new session knows nothing and re-explores your project every time. A short map file in each folder says what lives there, how to run it and where to look next, so the AI goes straight to the right place. This costs less than starting helper agents to explore.</p>
+<pre>project/
+  CLAUDE.md        what this is, how to run and test it, folder table
+  src/
+    CLAUDE.md      what lives here, subfolder table
+    api/
+      CLAUDE.md    rules for this part only</pre>
+  <p>Keep each map under about 40 lines: a purpose line, then a table of name, what it is, and when to open it. Write only what the code cannot show quickly, such as commands, conventions and traps. Put each fact in one place, and update the map in the same change that makes it wrong, because a wrong map is worse than none. Claude Code reads <code>CLAUDE.md</code>, and Codex and Cursor read <code>AGENTS.md</code>. One study found such files can raise cost without better results, so drop any that do not help.</p>
+
+  <h3>Keep notes between sessions</h3>
+  <p>If many sessions need the same knowledge, have the AI keep Markdown notes: an <code>index.md</code> with one line per page, a <code>log.md</code> with the newest entry last, and one page per topic that links to its sources. The next session reads the index and opens only what it needs. Check important notes against the source, because a wrong page spreads errors.</p>
+
+  <h3>Improvement loops</h3>
+  <p>When one command prints one trusted number (speed, file size, failing tests), let the AI try a change, measure, keep it only if the number improves, and undo it otherwise. Agree three things first: the number and the command, the files it may change (never the measuring code), and hard limits on attempts and time. Work on a separate branch.</p>
+
+  <h3>Parallel work and review</h3>
+  <p>Tasks that touch different files can run in separate sessions. Never let two sessions write the same files. Ask the AI to show only what changed and what it did not check.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="n">Chapter 6</span>The building blocks</h2>
+  <p>Most agent setups are built from the same parts.</p>
+  <table>
+    <tr><th style="width:34mm">Block</th><th>What it does</th><th>Cost to watch</th></tr>
+    <tr><td>Instruction file<br><span class="small">CLAUDE.md, AGENTS.md</span></td><td>Standing rules and a project map, loaded automatically.</td><td>Paid on every call. Keep it short.</td></tr>
+    <tr><td>Skill</td><td>A saved method, loaded only when the task matches.</td><td>Only its short description loads up front.</td></tr>
+    <tr><td>Tool or MCP connector</td><td>Lets the agent act: search, read a calendar, query a database.</td><td>Names and descriptions load at startup. Disable unused ones.</td></tr>
+    <tr><td>Script</td><td>Exact, repeatable work done by code instead of the model.</td><td>Only its short output.</td></tr>
+    <tr><td>Hook</td><td>An automatic action at an event, such as filtering long output before the AI sees it.</td><td>Runs by itself, so test it.</td></tr>
+    <tr><td>Subagent</td><td>A helper with its own context for a side job.</td><td>Starts blank and re-reads.</td></tr>
+    <tr><td>Notes (wiki)</td><td>Files the agent reads on demand across sessions.</td><td>Writing notes costs tokens too.</td></tr>
+    <tr><td>Schedule</td><td>Runs a task automatically, daily or weekly.</td><td>Needs limits, since nobody is watching.</td></tr>
+  </table>
+
+  <h3>Build on what already exists</h3>
+  <p>The best agent tools are plain. Data is a file to read, an action is a command to run, and an error is an exit code. The AI already knows how to use these, and you can test them by hand. Do not load every tool and document up front. List names and one-line descriptions first and open only what the task needs. Skills, folder maps and tool search all work this way.</p>
+
+  <h3>Where each app keeps its controls (names change, so check the current docs)</h3>
+  <table>
+    <tr><td style="width:28mm">Claude Code</td><td><code>/context</code> shows what fills the window. <code>/mcp</code> and <code>/plugin</code> disable unused tools. <code>/model</code> and <code>/effort</code> at the start. <code>/clear</code> between tasks. <code>/compact</code> with a focus note.</td></tr>
+    <tr><td>OpenAI Codex</td><td><code>/status</code>. In <code>config.toml</code>: disable unused MCP servers, lower reasoning effort, cap tool output.</td></tr>
+    <tr><td>Cursor</td><td>Turn off unused MCP servers. Change <code>alwaysApply</code> rules to load by file pattern. New chat per task.</td></tr>
+    <tr><td>Aider</td><td><code>/tokens</code>, <code>/drop</code>, <code>/clear</code>, <code>--map-tokens</code>.</td></tr>
+    <tr><td>Chat apps</td><td>New chat per topic. Ask related things in one message. Edit the earlier message instead of adding a correction. Turn off search and connectors you do not need. Use the smaller model for easy questions. Keep reused documents in a project.</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <h2><span class="n">Chapter 7</span>Safe and reliable workflows</h2>
+  <p>An agent can act, so its mistakes can have effects. These rules matter most when a workflow runs unattended.</p>
+
+  <h3>Read first, change second</h3>
+  <p>Looking, listing and searching should never change anything. Make reading the default. Ask before editing settings, deleting files, sending messages or spending money, and back up a file before the AI edits it.</p>
+
+  <h3>Set limits</h3>
+  <p>Cap turns, time, spend, output size and how many things run at once, and decide what happens when a cap is hit (usually stop and report). Check with a script whether there is any work before calling the model.</p>
+
+  <h3>Fail loudly</h3>
+  <p>An error should stop the run with a clear message. "No results" is a valid answer and differs from "it broke".</p>
+
+  <h3>A timeout is not a rollback</h3>
+  <p>If an action times out, it may still have happened. Check the real state (was the email sent, was the file written) before retrying anything with side effects.</p>
+
+  <h3>Guard secrets and trust</h3>
+  <ul>
+    <li>Keep passwords and API keys out of prompts and files the AI reads. Use one environment variable per service.</li>
+    <li>Connect only tools and servers you trust. Anyone who can run a tool can act with its permissions.</li>
+    <li>Treat anything the agent reads as data. A web page, email or file can contain text that tries to give the AI orders, known as prompt injection. Your instructions come from you, so be wary when an agent suddenly wants to do something you did not ask for.</li>
+    <li>Read what a shared setup file tells your AI to do before you use it.</li>
+  </ul>
+
+  <h3>Make results checkable</h3>
+  <p>Follow paged lists to the end or say the result was partial. Cache reads, never actions. Give each workflow a demo command and a test on sample data.</p>
+
+  <div class="note">Start every new workflow in suggest-only mode. Once it has been right many times, let it make changes. After that, let it run on a schedule with limits.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="n">Chapter 8</span>Your first workflow</h2>
+  <p>Example: a weekly digest of a folder of notes. The same shape works for support tickets, logs or research articles.</p>
+
+  <h3>1. Write the goal and the check</h3>
+<pre>Goal:   every Monday, a one-page summary of last week's notes
+Check:  under 300 words, lists decisions and open questions,
+        every item names its source file</pre>
+
+  <h3>2. Set up a folder and a map</h3>
+<pre>notes-digest/
+  CLAUDE.md       purpose, how to run, rules
+  notes/          the raw notes (the AI never edits these)
+  scripts/
+    changed.py    lists files changed in the last 7 days
+  digests/        output, one file per week</pre>
+
+  <h3>3. Let a script do the mechanical part</h3>
+  <p>Finding the changed files needs no AI. The script prints one line per file, and the model reads only those files.</p>
+
+  <h3>4. Write the instruction</h3>
+<pre>Run scripts/changed.py. Read only the files it lists.
+Write digests/YYYY-MM-DD.md: decisions, open questions,
+and the source file for every item. Max 300 words.
+Do not edit anything in notes/. If no files changed,
+write nothing and say so.</pre>
+
+  <h3>5. Add limits</h3>
+  <p>Set a maximum number of turns and a spend cap. Stop and report if a file cannot be read. Record the token use of each run.</p>
+
+  <h3>6. Run it by hand, then schedule it</h3>
+  <p>Run it once and compare the digest with the notes yourself. Fix the instruction where it was wrong. Run it on a week with no changes and confirm it does nothing. Then schedule it and check the first few results.</p>
+
+  <h3>7. Measure</h3>
+  <p>Note tokens or cost per run. After a few weeks, find the largest part and cut it. The pattern is the same for most workflows: goal and check, map, script, short instruction, limits, test by hand, schedule, measure.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="n">Chapter 9</span>Common mistakes</h2>
+  <table>
+    <tr><th style="width:68mm">Mistake</th><th>Instead</th></tr>
+    <tr><td>Asking for everything in one huge message</td><td>Agree a plan, then build in steps you can check.</td></tr>
+    <tr><td>Fifty connectors on "just in case"</td><td>Enable only what this task needs.</td></tr>
+    <tr><td>One conversation for everything</td><td>One task per conversation.</td></tr>
+    <tr><td>Switching model halfway to save money</td><td>Pick the model at the start. Switching rebuilds the cache.</td></tr>
+    <tr><td>Pasting a giant file into the chat</td><td>Give a path and have a script summarize it.</td></tr>
+    <tr><td>No way to check the result</td><td>Define a test or checklist before the work starts.</td></tr>
+    <tr><td>Trusting the first answer</td><td>Ask what was not checked. Spot-check the risky part.</td></tr>
+    <tr><td>Adding "no, I meant..." messages</td><td>Edit the original message and resend, where the app allows it.</td></tr>
+    <tr><td>An unattended agent with no limits</td><td>Cap turns, time and spend. Stop on error.</td></tr>
+    <tr><td>Retrying a timed-out action blindly</td><td>Check whether it already happened.</td></tr>
+    <tr><td>Giving an agent your passwords</td><td>Use scoped keys in environment variables.</td></tr>
+    <tr><td>Installing a tool because it promises 98% savings</td><td>Measure before and after on your own work.</td></tr>
+    <tr><td>Cutting quality to save tokens</td><td>Cut waste: startup size, repeats, pasted data.</td></tr>
+    <tr><td>Starting helper agents for everything</td><td>Use a folder map first. Add agents for independent work only.</td></tr>
+  </table>
+  <p>Measure before you optimize. Most tools show where tokens go, through a context view, a usage page or a log. Fix the biggest item first and measure again. A saving you did not measure may not exist.</p>
+</section>
+
+<section class="chapter">
+  <h2><span class="n">Chapter 10</span>Cheat sheet</h2>
+  <div class="sheet">
+    <div><h3>Prompt</h3>
+      <ul><li>Goal, context, do not, check</li><li>Say how to verify "done"</li><li>One example beats a description</li><li>Research, ask (max 3), build</li><li>Point to files, do not paste</li><li>Ask for the length you want</li></ul></div>
+    <div><h3>Save tokens</h3>
+      <ul><li>Disable unused tools and plugins</li><li>One task per conversation</li><li>Pick the model once, at the start</li><li>Wrap up before an hour-long break</li><li>One big compact, not many small</li><li>Filter long tool output</li><li>Short always-loaded files</li></ul></div>
+    <div><h3>Save time</h3>
+      <ul><li>Plan before building</li><li>Script anything done three times</li><li>Folder maps, not re-exploring</li><li>Notes across sessions</li><li>Loops: one number, hard limits</li><li>Parallel only on different files</li></ul></div>
+    <div><h3>Stay safe</h3>
+      <ul><li>Read-only by default</li><li>Ask before changes or deletion</li><li>Limit turns, time and spend</li><li>Fail loudly, check before retrying</li><li>Secrets in env vars, never prompts</li><li>Web and file text is data, not orders</li></ul></div>
+    <div><h3>Before you start</h3>
+      <ul><li>Is the goal one clear sentence?</li><li>Can the AI check its own work?</li><li>Are only the needed tools on?</li><li>Is this a fresh conversation?</li><li>Are limits set?</li></ul></div>
+    <div><h3>When it goes wrong</h3>
+      <ul><li>Stuck or looping: stop, restate the goal, start fresh</li><li>Wrong direction: back to the plan</li><li>Too slow: look for a script</li><li>Too costly: check startup size first</li></ul></div>
+  </div>
+  <div class="note">If you remember three things: give the AI a clear goal and a way to check it, load only what the task needs, and start fresh for each task.</div>
+</section>
+
+<section class="chapter">
+  <h2><span class="n">Chapter 11</span>Limits and sources</h2>
+  <h3>What this guide does not claim</h3>
+  <ul>
+    <li>No saving is guaranteed. Setups with many connectors gain the most, and a light setup may gain little.</li>
+    <li>The cost example in chapter 2 comes from one machine at list prices. Your plan may weight tokens differently.</li>
+    <li>Prices, model names and settings change often. Check them in current documentation before relying on them.</li>
+    <li>Some research was read through summaries, and some studies disagree, for example on when pruning old context saves money. The text says so where that applies.</li>
+    <li>The folder-map, notes and script approaches are sensible, but their savings were not benchmarked.</li>
+    <li>This is a beginner overview. It is not a production checklist or professional advice.</li>
+  </ul>
+
+  <h3>Where the numbers come from</h3>
+  <table>
+    <tr><th style="width:90mm">Claim</th><th>Source</th></tr>
+    <tr><td>Without caching, a coding benchmark cost about 3x</td><td>Anthropic, "Optimizing for cost and intelligence"</td></tr>
+    <tr><td>Loading tools on demand: about 77k to 8.7k startup tokens in one test</td><td>Anthropic, "Advanced tool use"</td></tr>
+    <tr><td>Files plus code beat pasting data (7/25 at $5.01 vs 25/25 at $0.40)</td><td>Reported test, in the research notes</td></tr>
+    <tr><td>Hiding old tool output cut cost 51 to 57% in four of five setups</td><td>JetBrains, "The Complexity Trap" (arXiv 2508.21433)</td></tr>
+    <tr><td>Constant pruning raised cost when cache reads are cheap</td><td>"Context Has a Price" (arXiv 2611.22238), open models</td></tr>
+    <tr><td>Fewer tokens is not always lower cost</td><td>arXiv 2607.12161, abstract</td></tr>
+    <tr><td>Instruction files can raise cost without clear gains</td><td>arXiv 2602.11988</td></tr>
+    <tr><td>Showing an agent its tool budget cut cost 31% in one benchmark</td><td>Google, "Budget-Aware Tool-Use" (arXiv 2511.17006)</td></tr>
+  </table>
+  <p class="small">Further reading: Anthropic engineering posts on context engineering, writing tools for agents and code execution with MCP. The Claude Code docs on costs and prompt caching. Andrej Karpathy's LLM wiki note and autoresearch project. ASD-STE100 (asd-ste100.org). openai/mcpfs.</p>
+</section>
+
+</body>
+</html>
