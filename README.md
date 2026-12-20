@@ -1,5 +1,7 @@
 # token-usage-optimization
 
+[![English](https://img.shields.io/badge/lang-English-1f4e79)](README.md) [![Polski](https://img.shields.io/badge/lang-Polski-c8102e)](README.pl.md) [![Guide PDF](https://img.shields.io/badge/guide-PDF-555)](guide/Agentic-Workflows-101.pdf) [![Poradnik PDF](https://img.shields.io/badge/poradnik-PDF%20PL-555)](guide/Agentic-Workflows-101-PL.pdf)
+
 Send your AI a link and it helps you use fewer tokens.
 
 ## Use it
@@ -54,4 +56,4 @@ Run it before and after making changes. Test it with `python -m unittest discove
 - Reading these files costs a few thousand tokens. Use them once, not in every chat.
 - Read what a repo tells your AI before you use it, this one included.
 
-[Evidence and sources](SOURCES.md) · MIT license
+[Beginner guide (PDF)](guide/Agentic-Workflows-101.pdf) · [Evidence and sources](SOURCES.md) · MIT license
