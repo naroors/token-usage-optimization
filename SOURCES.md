@@ -19,6 +19,15 @@ Be doubtful of "98% fewer tokens" claims that have no benchmark you can run.
 
 - ASD-STE100 Simplified Technical English: https://www.asd-ste100.org (the sentence limits here come from third-party summaries). Its token or accuracy effect on AI prompts was not measured.
 
+## Andrej Karpathy
+
+- LLM wiki: https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
+- autoresearch loop: https://github.com/karpathy/autoresearch
+- Coding agent mistakes: https://x.com/karpathy/status/2015883857489522876 (read only as quoted by a third party)
+- "Context engineering": https://x.com/karpathy/status/1937902205765607626 (read only as quoted in search results)
+
+None of these was measured here for token savings.
+
 ## Vendor docs
 
 - https://platform.claude.com/docs/en/about-claude/pricing

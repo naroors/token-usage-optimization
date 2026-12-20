@@ -25,6 +25,7 @@ prompts/           research then ask, simpler English, room for your ideas
 tools/             one folder per app: Claude Code, Codex, Cursor, Gemini CLI, chat
 scripts/           when to automate, plus ready-made Python scripts
 graphs/            when a code knowledge graph is worth it
+wiki/              notes that carry over between sessions
 structure/         folder maps instead of agents, with a nested example
 ```
 

@@ -21,6 +21,7 @@ Open only what the task needs.
 | [prompts](prompts/CLAUDE.md) | A new task, a vague request or a creative choice |
 | [scripts](scripts/CLAUDE.md) | You are about to do something repetitive or read a lot of data |
 | [graphs](graphs/CLAUDE.md) | A large codebase with many "where is this used" questions |
+| [wiki](wiki/CLAUDE.md) | The same knowledge is needed across many sessions |
 | [structure](structure/CLAUDE.md) | The user has a project that AI keeps re-exploring |
 
 ## Then

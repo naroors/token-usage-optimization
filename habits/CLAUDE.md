@@ -17,3 +17,4 @@
 - Filter command output to errors and summaries.
 - Write a script for anything you would otherwise do by hand more than twice.
 - Read folder maps instead of starting subagents.
+- Give each step the information it needs and no more. Too little causes mistakes, too much costs tokens.
