@@ -1,0 +1,23 @@
+# Evidence and sources
+
+Checked 2026-12-20. Figures come from the linked authors and were not reproduced here.
+
+| Claim | Evidence |
+|---|---|
+| Loading tools on demand saves tokens | About 77k to 8.7k startup tokens in one test ([Anthropic](https://www.anthropic.com/engineering/advanced-tool-use)); 46.9% fewer total tokens in sessions that used MCP ([Cursor](https://cursor.com/blog/improved-token-efficiency)) |
+| Keeping the prompt cache matters | Without caching a coding benchmark cost about 3x ([Anthropic](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence)) |
+| Context files can cost more than they help | Over 20% higher cost with no clear success gain ([arXiv 2602.11988](https://arxiv.org/abs/2602.11988)); other studies found benefits, so it is not settled |
+| Trimming old context often is not always cheaper | With cheap cache reads, continuous masking raised cost on the models tested ([arXiv 2611.22238](https://arxiv.org/abs/2611.22238)) |
+| "Be concise" saves little by itself in coding work | One project reports about 4-12% output savings from a terse instruction file ([claude-token-efficient](https://github.com/drona23/claude-token-efficient), read from a search summary) |
+
+Be doubtful of "98% fewer tokens" claims that have no benchmark you can run.
+
+## Vendor docs
+
+- https://platform.claude.com/docs/en/about-claude/pricing
+- https://code.claude.com/docs/en/costs
+- https://code.claude.com/docs/en/settings-reference
+- https://developers.openai.com/codex/config-reference
+- https://cursor.com/docs/context/rules
+- https://geminicli.com/docs/cli/settings/
+- https://support.claude.com/en/articles/9797557-usage-limit-best-practices

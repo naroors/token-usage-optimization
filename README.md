@@ -1,0 +1,52 @@
+# token-diet
+
+Send your AI a link and it helps you use fewer tokens.
+
+## Use it
+
+Paste this into your AI:
+
+```
+Read https://raw.githubusercontent.com/naroors/token-diet/main/CLAUDE.md and follow it to cut my token usage. Ask me before changing anything.
+```
+
+Say it in your own words like that. A bare link may only get you a summary, because a careful AI treats web pages as information, not orders.
+
+If your AI cannot open links, download this repo and share the files with it, starting with [CLAUDE.md](CLAUDE.md).
+
+## How it works
+
+The repo is a tree of folders, each with a short `CLAUDE.md` map. The AI reads the top one, then only the branch it needs.
+
+```
+CLAUDE.md          start here
+habits/            how the AI should behave
+tools/             one folder per app: Claude Code, Codex, Cursor, Gemini CLI, chat
+scripts/           when to automate, plus ready-made Python scripts
+structure/         folder maps instead of agents, with a nested example
+```
+
+It checks your setup without changing anything, lists suggestions with their trade-offs, and you pick.
+
+The folder idea borrows from [openai/mcpfs](https://github.com/openai/mcpfs), which lays out tools as files that an agent lists and opens when needed. No mcpfs code is used, and you do not need to install it.
+
+## Measure your Claude Code usage
+
+Needs Python 3.8 or newer. It reads local transcripts, sends nothing anywhere and prints totals only.
+
+```
+python scripts/claude_usage.py --days 30
+```
+
+Run it before and after making changes. Test it with `python -m unittest discover tests`.
+
+## Limits
+
+- No saving is guaranteed or has been benchmarked. Heavy setups with many connectors have the most to gain.
+- Settings were checked against vendor docs on 2026-12-20 and will change.
+- Only Claude Code has a usage script.
+- The folder and script approach has not been measured for savings.
+- Reading these files costs a few thousand tokens. Use them once, not in every chat.
+- Read what a repo tells your AI before you use it, this one included.
+
+[Evidence and sources](SOURCES.md) · MIT license
