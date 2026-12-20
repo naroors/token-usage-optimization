@@ -19,6 +19,8 @@
 
 Also keep `AGENTS.md` short and start a new session per task.
 
-Docs: https://developers.openai.com/codex/config-reference
+Docs: https://learn.chatgpt.com/docs/config-file/config-reference
 
 Structure, prompts, scripts, graphs, wiki and workflows for this tool: [topics](topics.md)
+
+Checked 2026-12-20: Codex reads `AGENTS.md` from the project root down to the folder where it starts, not into deeper folders. Its limit is `project_doc_max_bytes` (32 KiB by default). `/status` and `codex exec` exist.

@@ -14,3 +14,5 @@ List `.clinerules/` or `.cline/rules/`, and run `cline config mcp` for MCP serve
 Docs: https://docs.cline.bot
 
 Structure, prompts, scripts, graphs, wiki and workflows for this tool: [topics](topics.md)
+
+Note (checked 2026-12-20): Cline joined Replit. New sign-ups closed on 2026-12-16, and Cline credits and ClinePass end on 2027-01-15. The extension, CLI and desktop app keep working with your own provider keys. `/compact` is an alias of `/smol`.

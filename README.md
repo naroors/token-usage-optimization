@@ -47,7 +47,7 @@ Run it before and after making changes. Test it with `python -m unittest discove
 ## Limits
 
 - No saving is guaranteed or has been benchmarked. Heavy setups with many connectors have the most to gain.
-- Settings were checked against vendor docs on 2026-12-20 and will change.
+- Settings were re-checked against vendor docs on 2026-12-20 and will change. `python scripts/check_links.py` finds links that broke or moved.
 - Only Claude Code has a usage script.
 - Guides exist for Claude Code, Codex, Cursor, Gemini CLI, Copilot, Aider, OpenCode, Cline and chat apps. Other harnesses get general advice. None has been tested end to end.
 - The folder and script approach has not been measured for savings.

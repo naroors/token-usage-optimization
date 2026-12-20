@@ -16,3 +16,5 @@
 Docs: https://cursor.com/docs/context/rules
 
 Structure, prompts, scripts, graphs, wiki and workflows for this tool: [topics](topics.md)
+
+Not re-checked on 2026-12-20: Cursor's rules page now redirects to another host (docs.grok.com), so the rule names above come from earlier reading. Confirm them in the app's own settings.

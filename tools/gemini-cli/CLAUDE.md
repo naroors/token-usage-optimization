@@ -1,6 +1,6 @@
 # Gemini CLI
 
-Google's docs say Gemini CLI was replaced by Antigravity CLI for free and Google One users on 2026-06-18. Check which one the user has; the keys below are for Gemini CLI.
+Google's docs (checked 2026-12-20) say Gemini CLI was replaced by Antigravity CLI for unpaid-tier and Google One users on 2026-06-18, and that Gemini CLI is not optimized for Gemini 4 Neon. Check which one the user has; the keys below are for Gemini CLI.
 
 ## Look (changes nothing)
 

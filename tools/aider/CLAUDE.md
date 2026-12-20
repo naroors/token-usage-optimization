@@ -18,3 +18,5 @@ Ask the user to run `/tokens`.
 Docs: https://aider.chat/docs/usage/commands.html
 
 Structure, prompts, scripts, graphs, wiki and workflows for this tool: [topics](topics.md)
+
+Checked 2026-12-20: the command-line flag for thinking budget is `--thinking-tokens`. `/think-tokens` is the in-chat command. The `--cache-prompts` default is off.

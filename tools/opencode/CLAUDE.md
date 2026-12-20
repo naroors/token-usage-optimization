@@ -18,3 +18,5 @@ Also remove unused MCP servers and keep `AGENTS.md` short. Without an `AGENTS.md
 Docs: https://opencode.ai/docs/config/
 
 Structure, prompts, scripts, graphs, wiki and workflows for this tool: [topics](topics.md)
+
+Checked 2026-12-20: a server is turned off with `disabled`, not `enabled`, under `mcp.servers`. Nested `AGENTS.md` files are combined, not replaced.

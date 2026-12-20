@@ -15,3 +15,5 @@
 Copilot CLI commands were not checked. Docs: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions
 
 Structure, prompts, scripts, graphs, wiki and workflows for this tool: [topics](topics.md)
+
+Checked 2026-12-20: on GitHub.com, path-specific instructions apply only to the Copilot cloud agent and code review. The nearest `AGENTS.md` wins.

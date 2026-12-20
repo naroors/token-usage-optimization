@@ -22,11 +22,12 @@ Do not write one for a single small edit.
 
 ## Ready to use
 
-All need Python 3.8 or newer, and none use the network.
+All need Python 3.8 or newer. Only check_links.py uses the network.
 
 | Script | Does | Changes files |
 |---|---|---|
 | [tree.py](tree.py) | Lists every folder map in one line each; `--check` finds long maps and dead links | No |
 | [scaffold.py](scaffold.py) | Creates missing folder maps | Only with `--write` |
 | [graph.py](graph.py) | Finds who defines, calls and imports what in Python code | No |
+| [check_links.py](check_links.py) | Finds web links in these files that moved or broke, so advice stays current | No |
 | [claude_usage.py](claude_usage.py) | Totals local Claude Code token usage | No |

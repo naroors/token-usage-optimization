@@ -8,3 +8,5 @@ Checked 2026-12-20. Confirm names in the [context editing docs](https://platform
 | Clear old thinking | `clear_thinking_20251015`, with `keep` | Set `keep`. Without it, this can drop more than you expect |
 | Save notes outside context | Memory tool, or a notes file | The agent must write before old results are cleared |
 | Subagents return summaries | A description, not a measured saving | Each subagent also costs tokens |
+
+Checked 2026-12-20: `clear_tool_uses_20250919` and `clear_thinking_20251015` are current. A newer server-side compaction edit, `compact_20260112`, exists; its settings were not checked. The old client-side `compaction_control` is deprecated in the TypeScript and Ruby SDKs. Cache reads cost 0.05x input on Opus 5.5 and Sonnet 5.5.

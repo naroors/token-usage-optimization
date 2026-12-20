@@ -4,7 +4,7 @@ The setup advice is in [CLAUDE.md](CLAUDE.md). Check setting names in the curren
 
 ## Structure (folder maps)
 
-`GEMINI.md` in each folder (`scaffold.py path --name GEMINI.md`).
+`GEMINI.md` in each folder (`scaffold.py path --name GEMINI.md`). A subfolder file loads when a tool reads files in that folder.
 
 More: [structure](../../structure/CLAUDE.md)
 

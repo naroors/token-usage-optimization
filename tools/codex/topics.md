@@ -4,7 +4,7 @@ The setup advice is in [CLAUDE.md](CLAUDE.md). Check setting names in the curren
 
 ## Structure (folder maps)
 
-`AGENTS.md` in each folder (`scaffold.py path --name AGENTS.md`). Codex may not load deeper files by itself: list them in the top file.
+`AGENTS.md` in each folder (`scaffold.py path --name AGENTS.md`). Codex reads them from the project root down to the folder where it starts, not deeper: list deeper maps in the top file. Total size limit: 32 KiB by default.
 
 More: [structure](../../structure/CLAUDE.md)
 

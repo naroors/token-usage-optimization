@@ -36,17 +36,25 @@ None of these was measured here for token savings.
 - https://platform.claude.com/docs/en/build-with-claude/context-editing
 - https://developers.openai.com/api/docs/guides/prompt-caching
 - https://openai.com/index/unrolling-the-codex-agent-loop/
-- https://ai.google.dev/gemini-api/docs/caching
+- https://aistudio.google.com/docs/caching
 - https://arxiv.org/abs/2511.17006
 
 The example figures illustrate one case each and are not benchmarks.
+
+## Re-check on 2026-12-20
+
+Re-read against the live pages: Claude Code, Codex, Gemini CLI, Copilot, Aider, OpenCode, Cline, both agent SDKs, and the Claude, OpenAI and Gemini API features. Studies and repos were confirmed, except:
+
+- Cursor: its docs redirect to another host, so its rule names were not re-checked.
+- The "31% lower cost" figure for budget-aware tool use was not in the paper's abstract and was removed.
+- Some long pages were read through summaries. Treat exact defaults as unconfirmed until you see them in your own tool.
 
 ## Vendor docs
 
 - https://platform.claude.com/docs/en/about-claude/pricing
 - https://code.claude.com/docs/en/costs
 - https://code.claude.com/docs/en/settings-reference
-- https://developers.openai.com/codex/config-reference
+- https://learn.chatgpt.com/docs/config-file/config-reference
 - https://cursor.com/docs/context/rules
 - https://geminicli.com/docs/cli/settings/
 - https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions
