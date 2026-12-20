@@ -10,3 +10,5 @@ Find out what you can do, then use what fits.
 | Only chat | Use [chat](../chat/CLAUDE.md) |
 
 Look in your own docs for: compact or clear history, disable tools, choose model or effort, cap tool output. Do not invent setting names.
+
+Structure, prompts, scripts, graphs, wiki and workflows for this tool: [topics](topics.md)

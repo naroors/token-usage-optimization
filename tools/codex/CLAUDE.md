@@ -20,3 +20,5 @@
 Also keep `AGENTS.md` short and start a new session per task.
 
 Docs: https://developers.openai.com/codex/config-reference
+
+Structure, prompts, scripts, graphs, wiki and workflows for this tool: [topics](topics.md)

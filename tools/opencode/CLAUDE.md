@@ -16,3 +16,5 @@ Read `opencode.json` or `opencode.jsonc` (project, `.opencode/`, `~/.config/open
 Also remove unused MCP servers and keep `AGENTS.md` short. Without an `AGENTS.md`, OpenCode reads `CLAUDE.md`.
 
 Docs: https://opencode.ai/docs/config/
+
+Structure, prompts, scripts, graphs, wiki and workflows for this tool: [topics](topics.md)

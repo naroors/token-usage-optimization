@@ -14,3 +14,5 @@
 5. Use a cheaper model or Auto for routine work.
 
 Docs: https://cursor.com/docs/context/rules
+
+Structure, prompts, scripts, graphs, wiki and workflows for this tool: [topics](topics.md)

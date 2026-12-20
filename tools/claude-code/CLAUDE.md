@@ -19,3 +19,5 @@
 Settings live in `~/.claude/settings.json` (all projects) or `.claude/settings.json` (one project).
 
 Docs: https://code.claude.com/docs/en/costs and https://code.claude.com/docs/en/settings-reference
+
+Structure, prompts, scripts, graphs, wiki and workflows for this tool: [topics](topics.md)

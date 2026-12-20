@@ -12,3 +12,5 @@ List `.clinerules/` or `.cline/rules/`, and run `cline config mcp` for MCP serve
 4. `/newtask` for a new task. `/smol` to compact a long one.
 
 Docs: https://docs.cline.bot
+
+Structure, prompts, scripts, graphs, wiki and workflows for this tool: [topics](topics.md)

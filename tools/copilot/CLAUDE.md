@@ -13,3 +13,5 @@
 4. New chat for each task. Turn off tools and MCP servers you do not use.
 
 Copilot CLI commands were not checked. Docs: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions
+
+Structure, prompts, scripts, graphs, wiki and workflows for this tool: [topics](topics.md)

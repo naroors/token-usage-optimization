@@ -17,3 +17,5 @@ Google's docs say Gemini CLI was replaced by Antigravity CLI for free and Google
 Also remove unused MCP servers and extensions, keep `GEMINI.md` short, and start a new session per task.
 
 Docs: https://geminicli.com/docs/cli/settings/
+
+Structure, prompts, scripts, graphs, wiki and workflows for this tool: [topics](topics.md)

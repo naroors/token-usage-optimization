@@ -23,7 +23,7 @@ CLAUDE.md          start here
 workflows/         agents, tool design, and Claude, OpenAI and Gemini API settings
 habits/            how the AI should behave
 prompts/           research then ask, simpler English, room for your ideas
-tools/             one folder per app, plus a fallback for any other
+tools/             one folder per app: setup, plus every topic below for that app
 scripts/           when to automate, plus ready-made Python scripts
 graphs/            when a code knowledge graph is worth it
 wiki/              notes that carry over between sessions

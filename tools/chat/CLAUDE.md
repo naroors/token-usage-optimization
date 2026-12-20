@@ -16,3 +16,5 @@ On Claude, usage is shown under Settings > Usage, and claude.ai, Claude Code and
 Offer this for the app's custom instructions box:
 
 > Be concise. Answer first. No preamble, recap or repeated code. Give detail when I ask.
+
+Structure, prompts, scripts, graphs, wiki and workflows for this tool: [topics](topics.md)
