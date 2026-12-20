@@ -27,7 +27,7 @@ Claude Code reads `CLAUDE.md`. Codex, Cursor and others read `AGENTS.md`. Use th
 
 ## Set it up
 
-Ask the user first. From the token-diet folder:
+Ask the user first. From the token-usage-optimization folder:
 
 ```
 python scripts/scaffold.py path/to/project

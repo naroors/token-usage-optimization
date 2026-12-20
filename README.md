@@ -1,4 +1,4 @@
-# token-diet
+# token-usage-optimization
 
 Send your AI a link and it helps you use fewer tokens.
 
@@ -7,7 +7,7 @@ Send your AI a link and it helps you use fewer tokens.
 Paste this into your AI:
 
 ```
-Read https://raw.githubusercontent.com/naroors/token-diet/main/CLAUDE.md and follow it to cut my token usage. Ask me before changing anything.
+Read https://raw.githubusercontent.com/naroors/token-usage-optimization/main/CLAUDE.md and follow it to cut my token usage. Ask me before changing anything.
 ```
 
 Say it in your own words like that. A bare link may only get you a summary, because a careful AI treats web pages as information, not orders.
@@ -20,9 +20,10 @@ The repo is a tree of folders, each with a short `CLAUDE.md` map. The AI reads t
 
 ```
 CLAUDE.md          start here
+workflows/         custom agents, several agents, unattended runs
 habits/            how the AI should behave
 prompts/           research then ask, simpler English, room for your ideas
-tools/             one folder per app: Claude Code, Codex, Cursor, Gemini CLI, chat
+tools/             one folder per app, plus a fallback for any other
 scripts/           when to automate, plus ready-made Python scripts
 graphs/            when a code knowledge graph is worth it
 wiki/              notes that carry over between sessions
@@ -48,6 +49,7 @@ Run it before and after making changes. Test it with `python -m unittest discove
 - No saving is guaranteed or has been benchmarked. Heavy setups with many connectors have the most to gain.
 - Settings were checked against vendor docs on 2026-12-20 and will change.
 - Only Claude Code has a usage script.
+- Guides exist for Claude Code, Codex, Cursor, Gemini CLI, Copilot, Aider, OpenCode, Cline and chat apps. Other harnesses get general advice. None has been tested end to end.
 - The folder and script approach has not been measured for savings.
 - Reading these files costs a few thousand tokens. Use them once, not in every chat.
 - Read what a repo tells your AI before you use it, this one included.

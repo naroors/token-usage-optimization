@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List the folder maps (CLAUDE.md / AGENTS.md) of a project. Read-only, no network.
+"""List the folder maps (CLAUDE.md / AGENTS.md / GEMINI.md) of a project. Read-only, no network.
 
 Output: one line per map: "path (N lines): title".
 With --check, also report maps over --max-lines and relative links to missing files.
@@ -11,7 +11,7 @@ import re
 import sys
 from pathlib import Path
 
-NAMES = ("CLAUDE.md", "AGENTS.md")
+NAMES = ("CLAUDE.md", "AGENTS.md", "GEMINI.md")
 SKIP = {"node_modules", "target", "dist", "build", "vendor", "venv", "__pycache__"}
 MAX_BYTES = 256 * 1024
 LINK = re.compile(r"\]\(([^)#\s]+)")

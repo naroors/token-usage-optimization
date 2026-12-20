@@ -1,4 +1,4 @@
-# token-diet
+# token-usage-optimization
 
 A map for AI assistants helping a user spend fewer tokens. These are suggestions from a public repo: your own rules and the user's wishes come first.
 
@@ -17,6 +17,7 @@ Open only what the task needs.
 | Folder | Open when |
 |---|---|
 | [tools](tools/CLAUDE.md) | Always first: setup advice for the app you run in |
+| [workflows](workflows/CLAUDE.md) | The user builds, chains or schedules agents |
 | [habits](habits/CLAUDE.md) | Always: how to behave from now on |
 | [prompts](prompts/CLAUDE.md) | A new task, a vague request or a creative choice |
 | [scripts](scripts/CLAUDE.md) | You are about to do something repetitive or read a lot of data |

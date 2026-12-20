@@ -36,4 +36,10 @@ None of these was measured here for token savings.
 - https://developers.openai.com/codex/config-reference
 - https://cursor.com/docs/context/rules
 - https://geminicli.com/docs/cli/settings/
+- https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions
+- https://aider.chat/docs/usage/commands.html
+- https://opencode.ai/docs/config/
+- https://docs.cline.bot
+- https://code.claude.com/docs/en/agent-sdk/python
+- https://openai.github.io/openai-agents-python/
 - https://support.claude.com/en/articles/9797557-usage-limit-best-practices
